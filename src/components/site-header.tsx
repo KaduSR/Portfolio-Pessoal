@@ -4,19 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { navLinks } from "@/lib/content";
+import { useContent } from "@/lib/i18n/hooks";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageToggle } from "@/components/language-toggle";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { navLinks, ui } = useContent();
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/80 backdrop-blur-xl supports-[backdrop-filter]:bg-white/65 dark:border-white/10 dark:bg-zinc-950/80 dark:supports-[backdrop-filter]:bg-zinc-950/65">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Kadu Dev — início" className="flex items-center">
+        <Link href="/" aria-label={ui.header.homeAria} className="flex items-center">
           <Image
             src="/logos/kadu-dev-logo.webp"
-            alt="Kadu Dev — Soluções Digitais"
+            alt={ui.header.logoAlt}
             width={295}
             height={344}
             sizes="64px"
@@ -35,16 +37,18 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
+          <LanguageToggle />
           <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-label={open ? ui.header.closeMenu : ui.header.openMenu}
             aria-expanded={open}
             aria-controls="mobile-navigation"
           >

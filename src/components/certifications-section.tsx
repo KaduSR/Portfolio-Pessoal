@@ -1,15 +1,16 @@
+import { useContent } from "@/lib/i18n/hooks";
 import { Award, GraduationCap } from "lucide-react";
-import { certifications } from "@/lib/content";
 import { SectionHeading, GlassCard } from "@/components/section-heading";
 
 export function CertificationsSection() {
+  const { certifications, ui } = useContent();
   return (
     <section id="certificacoes" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Formação contínua"
-          title="Formação e certificações"
-          description="Curso complementar listado no currículo profissional."
+          eyebrow={ui.certificationsSection.eyebrow}
+          title={ui.certificationsSection.title}
+          description={ui.certificationsSection.description}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((item) => {

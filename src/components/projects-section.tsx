@@ -1,17 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Github, Code2 } from "lucide-react";
-import { projects } from "@/lib/content";
+import { useContent } from "@/lib/i18n/hooks";
 import { GlassCard, SectionHeading } from "@/components/section-heading";
 
 export function ProjectsSection() {
+  const { projects, ui } = useContent();
   return (
     <section id="projetos" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Projetos"
-          title="Produtos, automações e experiências digitais"
-          description="Projetos que conectam desenvolvimento Full Stack, APIs, fluxos apoiados por IA e decisões de UX orientadas a problemas reais."
+          eyebrow={ui.projectsSection.eyebrow}
+          title={ui.projectsSection.title}
+          description={ui.projectsSection.description}
         />
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -20,7 +21,7 @@ export function ProjectsSection() {
               <article className="flex h-full flex-col">
                 <div className={`rounded-[1.25rem] border border-zinc-200 bg-gradient-to-br p-3 dark:border-white/10 ${project.accent}`}>
                   <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[1rem] bg-zinc-950">
-                    {project.title === "Plataforma Digital Fiber-NET Telecom" ? (
+                    {project.image === "/images/fibernet.png" ? (
                       <Image
                         src={project.image}
                         alt={project.imageAlt}
@@ -31,7 +32,7 @@ export function ProjectsSection() {
                     ) : (
                       <div className="flex flex-col items-center gap-3 text-amber-300">
                         <Code2 aria-hidden="true" className="h-12 w-12" />
-                        <span className="font-mono text-xs uppercase tracking-[0.2em]">Projeto de software</span>
+                        <span className="font-mono text-xs uppercase tracking-[0.2em]">{ui.projectsSection.softwareProject}</span>
                       </div>
                     )}
                     <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-zinc-950/85 px-3 py-1 font-mono text-xs text-white backdrop-blur">
@@ -65,7 +66,7 @@ export function ProjectsSection() {
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
                       >
-                        {project.ctaLabel ?? "Ver projeto"}
+                        {project.ctaLabel ?? ui.projectsSection.viewProject}
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
                     ) : null}
@@ -77,7 +78,7 @@ export function ProjectsSection() {
                         className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:border-amber-400/40 hover:text-amber-700 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:text-amber-300"
                       >
                         <Github className="h-4 w-4" />
-                        Código
+                        {ui.projectsSection.code}
                       </a>
                     ) : null}
                   </div>
@@ -93,14 +94,14 @@ export function ProjectsSection() {
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:border-amber-500/50 hover:text-amber-700 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:text-amber-300"
           >
-            Ver todos os projetos no GitHub
+            {ui.projectsSection.allProjects}
             <ArrowUpRight className="h-4 w-4" />
           </a>
           <Link
             href="/templates"
             className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-zinc-900 transition hover:border-amber-500 hover:bg-amber-400/20 dark:text-white"
           >
-            Explorar templates demonstrativos
+            {ui.projectsSection.templates}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

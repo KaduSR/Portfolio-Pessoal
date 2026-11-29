@@ -1,3 +1,18 @@
+export interface Project {
+  title: string;
+  category: string;
+  year: string;
+  summary: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  tech: string[];
+  live?: string;
+  github?: string;
+  accent: string;
+  ctaLabel?: string;
+}
+
 export const siteContent = {
   name: "Carlos Eduardo",
   role: "AI Engineer | AI Integration | LLM Applications | RAG | Intelligent Systems",
@@ -118,7 +133,7 @@ export const journey = [
   },
 ];
 
-export const projects = [
+export const projects: Project[] = [
   {
     title: "Plataforma Digital Fiber-NET Telecom",
     category: "Full Stack + AI Integration",

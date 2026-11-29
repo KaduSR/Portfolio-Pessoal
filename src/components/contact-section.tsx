@@ -1,30 +1,34 @@
+import { useContent } from "@/lib/i18n/hooks";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { contactLinks } from "@/lib/content";
 import { ContactForm } from "@/components/contact-form";
 import { GlassCard, SectionHeading } from "@/components/section-heading";
 
 export function ContactSection() {
+  const { contactLinks, ui } = useContent();
   return (
     <section id="contato" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Contato"
-          title="Vamos construir algo forte"
-          description="Aberto a projetos freelance, oportunidades full-time e colaborações com times que valorizam qualidade e clareza."
+          eyebrow={ui.contactSection.eyebrow}
+          title={ui.contactSection.title}
+          description={ui.contactSection.description}
         />
 
         <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
           <GlassCard>
             <div className="flex h-full flex-col justify-between gap-8">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-100 px-3 py-1 text-sm text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
-                  <MessageCircle className="h-4 w-4" />
-                  Resposta rápida
+                <div className="flex flex-wrap gap-2">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-100 px-3 py-1 text-sm text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
+                    <MessageCircle className="h-4 w-4" />
+                    {ui.contactSection.quickResponse}
+                  </div>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-blue-600/30 bg-blue-100 px-3 py-1 text-sm text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">
+                    {ui.contactSection.international}
+                  </div>
                 </div>
-                <h3 className="mt-5 text-2xl font-bold text-zinc-950 dark:text-white">Envie uma mensagem</h3>
-                <p className="mt-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
-                  Prefere algo direto? Envie um e-mail ou conecte no LinkedIn. Se o projeto pedir uma conversa, eu retorno com contexto e próxima etapa.
-                </p>
+                <h3 className="mt-5 text-2xl font-bold text-zinc-950 dark:text-white">{ui.contactSection.formTitle}</h3>
+                <p className="mt-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300">{ui.contactSection.formDescription}</p>
               </div>
 
               <div className="space-y-3">

@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Github, Linkedin } from "lucide-react";
-import { highlights, siteContent } from "@/lib/content";
+import { useContent } from "@/lib/i18n/hooks";
 import { motion } from "framer-motion";
 
 export function Hero() {
+  const { highlights, siteContent, ui } = useContent();
+
   return (
     <section id="home" className="relative overflow-hidden pt-12 sm:pt-16 lg:pt-24 min-h-[calc(100vh-80px)] flex items-center">
       {/* Premium Background Glows */}
@@ -55,14 +57,14 @@ export function Hero() {
               href="#projetos"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 font-semibold text-zinc-950 transition-all hover:bg-amber-300 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
             >
-              Ver projetos e cases
+              {ui.hero.projectsCta}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="#contato"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white/80 px-6 py-3 font-semibold text-zinc-950 transition-all hover:scale-105 hover:border-amber-600/50 hover:bg-zinc-100 active:scale-95 backdrop-blur-sm dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-amber-400/40 dark:hover:bg-white/10"
             >
-              Falar comigo
+              {ui.hero.contactCta}
             </Link>
           </motion.div>
 
@@ -77,7 +79,7 @@ export function Hero() {
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 text-zinc-800 transition-all hover:-translate-y-1 hover:border-amber-600/50 hover:text-amber-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:border-amber-400/40 dark:hover:text-amber-300"
-              aria-label="GitHub"
+              aria-label={ui.hero.githubAria}
             >
               <Github className="h-5 w-5" />
             </a>
@@ -86,7 +88,7 @@ export function Hero() {
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-zinc-100 text-zinc-800 transition-all hover:-translate-y-1 hover:border-amber-600/50 hover:text-amber-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:border-amber-400/40 dark:hover:text-amber-300"
-              aria-label="LinkedIn"
+              aria-label={ui.hero.linkedinAria}
             >
               <Linkedin className="h-5 w-5" />
             </a>
@@ -134,9 +136,9 @@ export function Hero() {
             <div className="mt-4 rounded-2xl border border-zinc-200 bg-zinc-100/90 p-4 text-sm text-zinc-700 backdrop-blur-sm dark:border-white/10 dark:bg-black/40 dark:text-zinc-300">
               <p className="flex items-center gap-2 font-semibold text-zinc-950 dark:text-white">
                 <span className="h-2 w-2 rounded-full bg-amber-400" />
-                Foco de atuação
+                {ui.hero.focusLabel}
               </p>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400">AI Integration • LLMs • Full Stack • Automação</p>
+              <p className="mt-1 text-zinc-600 dark:text-zinc-400">{ui.hero.focus}</p>
             </div>
           </motion.div>
         </div>

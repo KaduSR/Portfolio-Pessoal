@@ -10,7 +10,7 @@ import {
   Target,
   Wrench,
 } from "lucide-react";
-import { hardSkills, journey, siteContent, softSkills } from "@/lib/content";
+import { useContent } from "@/lib/i18n/hooks";
 import { SectionHeading } from "@/components/section-heading";
 
 function GlassCard({ children }: { children: React.ReactNode }) {
@@ -42,15 +42,16 @@ function HardSkillCard({
 }
 
 export function AboutSection() {
+  const { hardSkills, journey, siteContent, softSkills, ui } = useContent();
   const softSkillIcons = [Lightbulb, MessagesSquare, Users, Target, Wrench, TrendingUp];
 
   return (
     <section id="sobre" className="scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Sobre mim"
-          title="Código, automação e UX conectados ao negócio."
-          description="Atuo na interseção entre AI Engineering, integração de LLMs, desenvolvimento Full Stack e operações de telecomunicações. Desenvolvo aplicações, APIs e automações orientadas a dados, conectando necessidades operacionais e de negócio a soluções digitais."
+          eyebrow={ui.aboutSection.eyebrow}
+          title={ui.aboutSection.title}
+          description={ui.aboutSection.description}
         />
 
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -59,7 +60,7 @@ export function AboutSection() {
               <div className="relative h-80 w-72 overflow-hidden rounded-[2.5rem] border border-zinc-200 shadow-xl shadow-zinc-300/40 dark:border-white/10 dark:shadow-black/30">
                 <Image
                   src="/images/profile-suit.jpg"
-                  alt="Retrato profissional de Kadu Ribeiro usando terno"
+                  alt={ui.aboutSection.portraitAlt}
                   fill
                   sizes="(max-width: 640px) 288px, 288px"
                   className="object-cover object-center transition-all duration-700 hover:scale-110"
@@ -76,19 +77,19 @@ export function AboutSection() {
                 <div className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-100/80 dark:border-white/[0.06] dark:bg-black/20 p-4 transition-all hover:border-zinc-300 dark:hover:border-white/10">
                   <Award className="h-5 w-5 shrink-0 text-amber-400" />
                   <div>
-                    <p className="text-sm font-medium text-zinc-950 dark:text-white">Formação</p>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">Engenharia de Software • Anhanguera (2024–2027)</p>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">Administração • Estácio (Concluído em 2024)</p>
+                    <p className="text-sm font-medium text-zinc-950 dark:text-white">{ui.aboutSection.education}</p>
+                    {ui.aboutSection.educationItems.map((item) => (
+                      <p key={item} className="text-xs text-zinc-600 dark:text-zinc-400">{item}</p>
+                    ))}
                                       </div>
                 </div>
                 <div className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-100/80 dark:border-white/[0.06] dark:bg-black/20 p-4 transition-all hover:border-zinc-300 dark:hover:border-white/10">
                   <Briefcase className="h-5 w-5 shrink-0 text-amber-400" />
                   <div>
-                    <p className="text-sm font-medium text-zinc-950 dark:text-white">Experiência</p>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">AI Engineer | Software Engineering • Pion G Plus • Ago/2026 — Atualmente</p>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">AI Engineer | AI Integration • Nexus Flow Tech • Mai/2026 — Atualmente</p>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">DevOps Consultant • Telecom Fiber NET LTDA • Nov/2020 — Out/2026</p>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400">Técnico Instalador • Fiber.net • Set/2015 — Out/2020</p>
+                    <p className="text-sm font-medium text-zinc-950 dark:text-white">{ui.aboutSection.experience}</p>
+                    {ui.aboutSection.experienceItems.map((item) => (
+                      <p key={item} className="text-xs text-zinc-600 dark:text-zinc-400">{item}</p>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -101,10 +102,8 @@ export function AboutSection() {
                 <Code className="h-4 w-4 text-amber-400" />
               </div>
               <div>
-                <h4 className="text-lg font-semibold text-zinc-950 dark:text-white">Hard Skills</h4>
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                  Competências técnicas demonstradas na experiência em software, telecom, automação e produto.
-                </p>
+                <h3 className="text-lg font-semibold text-zinc-950 dark:text-white">{ui.aboutSection.hardSkills}</h3>
+                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{ui.aboutSection.hardSkillsDescription}</p>
               </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -117,10 +116,10 @@ export function AboutSection() {
 
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
           <GlassCard>
-            <h4 className="mb-6 text-lg font-semibold text-zinc-950 dark:text-white flex items-center gap-2">
+            <h3 className="mb-6 text-lg font-semibold text-zinc-950 dark:text-white flex items-center gap-2">
               <Lightbulb className="h-5 w-5 text-amber-400" />
-              Soft Skills
-            </h4>
+              {ui.aboutSection.softSkills}
+            </h3>
             <div className="grid gap-4 sm:grid-cols-2">
               {softSkills.map((skill, index) => {
                 const Icon = softSkillIcons[index];
@@ -142,7 +141,7 @@ export function AboutSection() {
           </GlassCard>
 
           <GlassCard>
-            <h4 className="mb-6 text-lg font-semibold text-zinc-950 dark:text-white">Trajetória</h4>
+            <h3 className="mb-6 text-lg font-semibold text-zinc-950 dark:text-white">{ui.aboutSection.journey}</h3>
             <div className="space-y-4">
               {journey.map((item, idx) => (
                 <div key={item.title} className="flex gap-4 border-b border-zinc-200 dark:border-white/[0.06] pb-4 last:border-b-0 last:pb-0">
@@ -154,7 +153,7 @@ export function AboutSection() {
                   </div>
                   <div className="pb-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h5 className="text-[15px] font-semibold text-zinc-950 dark:text-white">{item.title}</h5>
+                      <h4 className="text-[15px] font-semibold text-zinc-950 dark:text-white">{item.title}</h4>
                       <span className="text-[11px] text-amber-800 dark:text-amber-300/60 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/10">
                         {item.period}
                       </span>
