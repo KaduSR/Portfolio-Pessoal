@@ -1,8 +1,15 @@
 "use client";
 
 import { createContext, useContext, useSyncExternalStore, useCallback, useEffect, type ReactNode } from "react";
+import { ui as ptUi } from "./pt";
+import { ui as enUi } from "./en";
 
 export type Language = "pt" | "en";
+
+const metadataByLanguage = {
+  pt: ptUi.metadata,
+  en: enUi.metadata,
+} as const;
 
 interface LanguageContextType {
   language: Language;
@@ -41,17 +48,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const language = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const locale = language === "en" ? "en-US" : "pt-BR";
-    document.documentElement.lang = locale;
-    document.title = language === "en"
-      ? "Kadu Ribeiro | AI Engineer & Full Stack Developer"
-      : "Kadu Ribeiro | AI Engineer, AI Integration e Full Stack";
-
-    const description = language === "en"
-      ? "Portfolio of Kadu Ribeiro, an AI Engineer focused on LLM integration, RAG, Full Stack applications, APIs, automation and intelligent systems."
-      : "Portfólio de Kadu Ribeiro, AI Engineer especializado em integração de LLMs, RAG, aplicações Full Stack, APIs, automação e sistemas inteligentes.";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", language === "en" ? "en_US" : "pt_BR");
+    const meta = metadataByLanguage[language];
+    document.documentElement.lang = meta.htmlLang;
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", meta.ogLocale);
   }, [language]);
 
   const setLanguage = useCallback((lang: Language) => {

@@ -1,6 +1,5 @@
 "use client";
 import { useContent } from "@/lib/i18n/hooks";
-import { useLanguage } from "@/lib/i18n/context";
 import { AboutSection } from "@/components/about-section";
 import { ContactSection } from "@/components/contact-section";
 import { CertificationsSection } from "@/components/certifications-section";
@@ -11,9 +10,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export default function Home() {
-  const { siteContent, contactLinks } = useContent();
-  const { language } = useLanguage();
-  const locale = language === "en" ? "en-US" : "pt-BR";
+  const { siteContent, contactLinks, ui } = useContent();
+  const locale = ui.metadata.inLanguage;
   const profileName = `${siteContent.name} — ${siteContent.role}`;
 
   const structuredData = {
@@ -45,16 +43,7 @@ export default function Home() {
         sameAs: contactLinks
           .filter((link) => link.label !== "Email")
           .map((link) => link.href),
-        knowsAbout: [
-          "AI Engineering",
-          "LLM Integration",
-          "RAG Development",
-          "Desenvolvimento Full Stack",
-          "Inteligência Artificial aplicada",
-          "Automação de processos",
-          "Integração de sistemas",
-          "UX Design",
-        ],
+        knowsAbout: ui.metadata.knowsAbout,
       },
       {
         "@type": "WebSite",

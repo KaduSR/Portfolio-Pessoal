@@ -1,63 +1,79 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import {
+  cleanMetadataValue,
+  formatCommitDate,
+  getCommitMetadata,
+} from "../src/lib/commit-metadata.ts";
 
-function formatCommitDate(commitDate?: string): string | null {
-  if (!commitDate) return null;
-  try {
-    const d = new Date(`${commitDate}T00:00:00Z`);
-    return Number.isNaN(d.getTime())
-      ? null
-      : new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" }).format(d);
-  } catch {
-    return null;
-  }
-}
+const valid = { count: "42", hash: "a1b2c3d", date: "2026-11-28" };
 
-function getCommitAriaLabel(
-  commitHash?: string,
-  commitCount?: string,
-  formattedDate?: string | null,
-): string | null {
-  if (!commitHash) return null;
-  const count = commitCount || "0";
-  const dateStr = formattedDate || "data indisponível";
-  return `${count} commits publicados, revisão ${commitHash}, atualizada em ${dateStr}`;
-}
-
-describe("SiteFooter commit metadata logic and edge cases", () => {
-  it("returns null when commitDate is undefined or empty", () => {
-    assert.strictEqual(formatCommitDate(undefined), null);
-    assert.strictEqual(formatCommitDate(""), null);
+describe("cleanMetadataValue", () => {
+  it("rejects empty, missing and placeholder values", () => {
+    assert.strictEqual(cleanMetadataValue(undefined), null);
+    assert.strictEqual(cleanMetadataValue(null), null);
+    assert.strictEqual(cleanMetadataValue(""), null);
+    assert.strictEqual(cleanMetadataValue("   "), null);
+    assert.strictEqual(cleanMetadataValue("undefined"), null);
+    assert.strictEqual(cleanMetadataValue("null"), null);
+    assert.strictEqual(cleanMetadataValue("indisponível"), null);
+    assert.strictEqual(cleanMetadataValue("Indisponível"), null);
   });
 
-  it("formats valid ISO date correctly in pt-BR UTC", () => {
-    const formatted = formatCommitDate("2026-11-28");
-    assert.strictEqual(formatted, "28/11/2026");
+  it("returns trimmed real values", () => {
+    assert.strictEqual(cleanMetadataValue("  a1b2c3d "), "a1b2c3d");
+  });
+});
+
+describe("formatCommitDate", () => {
+  it("formats a valid ISO date in pt-BR and en-US, in UTC", () => {
+    assert.strictEqual(formatCommitDate("2026-11-28", "pt-BR"), "28/11/2026");
+    assert.strictEqual(formatCommitDate("2026-11-28", "en-US"), "11/28/2026");
   });
 
-  it("handles malformed date string gracefully without throwing", () => {
-    assert.strictEqual(formatCommitDate("invalid-date-string"), null);
-    assert.strictEqual(formatCommitDate("2026-99-99"), null);
+  it("returns null for missing, malformed or impossible dates without throwing", () => {
+    assert.strictEqual(formatCommitDate(undefined, "pt-BR"), null);
+    assert.strictEqual(formatCommitDate("", "pt-BR"), null);
+    assert.strictEqual(formatCommitDate("invalid-date-string", "pt-BR"), null);
+    assert.strictEqual(formatCommitDate("2026-99-99", "pt-BR"), null);
+    assert.strictEqual(formatCommitDate("undefined", "pt-BR"), null);
+  });
+});
+
+describe("getCommitMetadata", () => {
+  it("returns full metadata when count, hash and date are all valid", () => {
+    assert.deepStrictEqual(getCommitMetadata(valid, "pt-BR"), {
+      count: "42",
+      hash: "a1b2c3d",
+      formattedDate: "28/11/2026",
+    });
   });
 
-  it("omits commit metadata block when commitHash is undefined", () => {
-    const label = getCommitAriaLabel(undefined, "42", "28/11/2026");
-    assert.strictEqual(label, null);
+  it("omits the block (null) when every value is missing, as in a build without git", () => {
+    assert.strictEqual(getCommitMetadata({ count: "", hash: "", date: "" }, "pt-BR"), null);
+    assert.strictEqual(getCommitMetadata({}, "pt-BR"), null);
   });
 
-  it("uses fallback 0 when commitCount is undefined but commitHash is present", () => {
-    const label = getCommitAriaLabel("a1b2c3d", undefined, "28/11/2026");
+  it("omits the block when the values are placeholders", () => {
     assert.strictEqual(
-      label,
-      "0 commits publicados, revisão a1b2c3d, atualizada em 28/11/2026",
+      getCommitMetadata({ count: "undefined", hash: "undefined", date: "undefined" }, "pt-BR"),
+      null,
+    );
+    assert.strictEqual(
+      getCommitMetadata({ ...valid, date: "indisponível" }, "pt-BR"),
+      null,
     );
   });
 
-  it("uses fallback 'data indisponível' when formattedDate is null", () => {
-    const label = getCommitAriaLabel("a1b2c3d", "15", null);
-    assert.strictEqual(
-      label,
-      "15 commits publicados, revisão a1b2c3d, atualizada em data indisponível",
-    );
+  it("omits the block on partial data (any missing field hides the whole block)", () => {
+    assert.strictEqual(getCommitMetadata({ ...valid, count: "" }, "pt-BR"), null);
+    assert.strictEqual(getCommitMetadata({ ...valid, hash: undefined }, "pt-BR"), null);
+    assert.strictEqual(getCommitMetadata({ ...valid, date: "2026-99-99" }, "pt-BR"), null);
+  });
+
+  it("rejects corrupted count or hash values", () => {
+    assert.strictEqual(getCommitMetadata({ ...valid, count: "4x2" }, "pt-BR"), null);
+    assert.strictEqual(getCommitMetadata({ ...valid, hash: "zzzzzzz" }, "pt-BR"), null);
+    assert.strictEqual(getCommitMetadata({ ...valid, hash: "abc" }, "pt-BR"), null);
   });
 });
