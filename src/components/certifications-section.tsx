@@ -14,7 +14,8 @@ export function CertificationsSection() {
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((item) => {
-            const isPostgraduate = item.type === "Pós-graduação";
+            // Reconhece o tipo nos dois idiomas para escolher o ícone correto.
+            const isPostgraduate = /pós-gradua|postgrad|graduate/i.test(item.type);
             const Icon = isPostgraduate ? GraduationCap : Award;
 
             return (

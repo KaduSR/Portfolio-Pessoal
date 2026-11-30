@@ -40,3 +40,79 @@ describe("i18n language resolution and fallbacks", () => {
     assert.strictEqual(enContent.navLinks[1].label, "Projects");
   });
 });
+
+type Shape = { [key: string]: Shape | true };
+
+function shapeOf(value: unknown): Shape {
+  const shape: Shape = {};
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    shape[key] =
+      entry && typeof entry === "object" && !Array.isArray(entry) ? shapeOf(entry) : true;
+  }
+  return shape;
+}
+
+function collectStrings(value: unknown, path: string, out: Array<[string, string]>) {
+  if (typeof value === "string") {
+    out.push([path, value]);
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((entry, index) => collectStrings(entry, `${path}[${index}]`, out));
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const [key, entry] of Object.entries(value)) {
+      collectStrings(entry, path ? `${path}.${key}` : key, out);
+    }
+  }
+}
+
+describe("i18n dictionary parity", () => {
+  it("the English ui dictionary has exactly the same keys as the Portuguese one", () => {
+    assert.deepStrictEqual(shapeOf(en.ui), shapeOf(pt.ui));
+  });
+
+  it("translation-driven UI labels are not left in Portuguese in the English dictionary", () => {
+    // Chaves que são nomes próprios, códigos ou rótulos iguais nos dois idiomas.
+    const allowed = new Set([
+      "templates.categories.Todos",
+      "templates.categories.Landing page",
+      "templates.categories.Site institucional",
+      "templates.categories.Site profissional",
+      "templates.categories.Portfólio",
+      "templates.categories.E-commerce",
+      "templates.categories.Aplicação web",
+      "templates.categories.Blog e conteúdo",
+      "templates.categories.IA e SaaS",
+      "templates.categories.Educação",
+      "templates.categories.Catálogo interativo",
+      "templates.categories.Galeria digital",
+      "templates.categories.Dashboard",
+      "templates.catalogDetails.Lumina",
+      "templates.catalogDetails.Aquarel",
+      "templates.catalogDetails.Brasaul",
+      "templates.catalogDetails.Nébora",
+      "templates.catalogDetails.Ventor",
+      "templates.catalogDetails.Maris",
+    ]);
+
+    const ptAcc: Array<[string, string]> = [];
+    const enStrings: Array<[string, string]> = [];
+    collectStrings(pt.ui, "", ptAcc);
+    collectStrings(en.ui, "", enStrings);
+    const ptStrings = new Map(ptAcc);
+
+    const untranslated = enStrings.filter(([path, value]) => {
+      if (allowed.has(path)) return false;
+      if (path.startsWith("metadata.")) return false;
+      const ptValue = ptStrings.get(path);
+      if (!ptValue) return false;
+      // Marcas, siglas e termos idênticos nos dois idiomas são aceitáveis;
+      // o que importa é não repetir frases com marcas evidentes do português.
+      return ptValue === value && /\b(de|do|da|para|com|em|ou|não|uma?)\b/i.test(value);
+    });
+
+    assert.deepStrictEqual(untranslated, []);
+  });
+});

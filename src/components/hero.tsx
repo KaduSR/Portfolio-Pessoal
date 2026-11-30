@@ -125,7 +125,7 @@ export function Hero() {
             <div className="flex aspect-square items-center justify-center overflow-hidden rounded-[2rem] border border-zinc-200 bg-zinc-100 p-10 dark:border-white/10 dark:bg-zinc-950/80 sm:p-14">
               <Image
                 src="/logos/kadu-dev-symbol.webp"
-                alt="Símbolo Kadu Dev"
+                alt={ui.hero.symbolAlt}
                 width={380}
                 height={444}
                 sizes="(max-width: 640px) 70vw, 380px"

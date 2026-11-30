@@ -1,0 +1,62 @@
+[
+  {
+    "id": "98fda9be1f4cc1df9c05b1a79f6ce20f",
+    "name": "kadudev.com",
+    "type": "A",
+    "content": "185.199.111.153",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-03T13:35:34.085922Z",
+    "modified_on": "2026-10-03T13:35:34.085922Z"
+  },
+  {
+    "id": "9161967225252909ec724bec6e64e8ba",
+    "name": "kadudev.com",
+    "type": "A",
+    "content": "185.199.108.153",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-03T13:35:34.074724Z",
+    "modified_on": "2026-10-03T13:35:34.074724Z"
+  },
+  {
+    "id": "cd0633ade8640796a51dd5d7646993f1",
+    "name": "kadudev.com",
+    "type": "A",
+    "content": "185.199.110.153",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-03T13:35:34.062173Z",
+    "modified_on": "2026-10-03T13:35:34.062173Z"
+  },
+  {
+    "id": "94517d331a6d21658cd9ac781efe5f70",
+    "name": "kadudev.com",
+    "type": "A",
+    "content": "185.199.109.153",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-03T13:35:34.05188Z",
+    "modified_on": "2026-10-03T13:35:34.05188Z"
+  }
+]

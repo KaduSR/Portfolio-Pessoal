@@ -1,8 +1,14 @@
 import { execFileSync } from "node:child_process";
 import type { NextConfig } from "next";
 
-function readGitValue(args: string[]) {
-  return execFileSync("git", args, { encoding: "utf8" }).trim();
+// Sem git disponível (ex.: clone raso ou ambiente de build sem .git), devolve "" em vez de
+// quebrar o build. O rodapé trata valor vazio como indisponível e oculta o bloco de commit.
+function readGitValue(args: string[]): string {
+  try {
+    return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
 }
 
 const nextConfig: NextConfig = {

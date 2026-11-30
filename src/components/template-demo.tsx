@@ -15,33 +15,37 @@ const shopItems = [
   { id: 4, name: "Caderno Essencial", nameEn: "Essential Notebook", category: "Papelaria", categoryEn: "Stationery", price: 39.9, label: "Minimalista", labelEn: "Minimal" },
 ];
 
+const ALL_FILTER = "__all__";
+
+// `categoryKey` / `groupKey` são chaves estáveis: o rótulo exibido e o filtro
+// vêm do dicionário do idioma ativo, nunca da string literal em português.
 const articles = [
-  { title: "Como planejar um projeto digital com clareza", titleEn: "How to plan a digital project with clarity", category: "Estratégia", read: "6 min" },
-  { title: "Experiência do usuário começa antes da interface", titleEn: "User experience starts before the interface", category: "Design", read: "4 min" },
-  { title: "Organizando conteúdo para crescer com consistência", titleEn: "Organizing content to grow with consistency", category: "Conteúdo", read: "8 min" },
-  { title: "O que avaliar antes de integrar uma nova API", titleEn: "What to evaluate before integrating a new API", category: "Tecnologia", read: "5 min" },
-];
+  { categoryKey: "strategy", title: "Como planejar um projeto digital com clareza", titleEn: "How to plan a digital project with clarity", read: "6 min" },
+  { categoryKey: "design", title: "Experiência do usuário começa antes da interface", titleEn: "User experience starts before the interface", read: "4 min" },
+  { categoryKey: "content", title: "Organizando conteúdo para crescer com consistência", titleEn: "Organizing content to grow with consistency", read: "8 min" },
+  { categoryKey: "technology", title: "O que avaliar antes de integrar uma nova API", titleEn: "What to evaluate before integrating a new API", read: "5 min" },
+] as const;
 
 const catalogItems = [
-  { name: "Lumina", group: "Floresta", detail: "Espécie noturna · Nível 02" },
-  { name: "Aquarel", group: "Oceano", detail: "Espécie costeira · Nível 04" },
-  { name: "Brasaul", group: "Montanha", detail: "Espécie vulcânica · Nível 07" },
-  { name: "Nébora", group: "Floresta", detail: "Espécie crepuscular · Nível 03" },
-  { name: "Ventor", group: "Montanha", detail: "Espécie de altitude · Nível 06" },
-  { name: "Maris", group: "Oceano", detail: "Espécie de águas profundas · Nível 05" },
-];
+  { name: "Lumina", groupKey: "forest" },
+  { name: "Aquarel", groupKey: "ocean" },
+  { name: "Brasaul", groupKey: "mountain" },
+  { name: "Nébora", groupKey: "forest" },
+  { name: "Ventor", groupKey: "mountain" },
+  { name: "Maris", groupKey: "ocean" },
+] as const;
 
 const rates: Record<string, number> = { BRL: 1, USD: 5.2, EUR: 5.65, GBP: 6.6 };
 
 export function TemplateDemo({ template: sourceTemplate }: Props) {
-  const { ui, templateTranslations } = useContent();
+  const { ui } = useContent();
   const labels = ui.templates;
   const isEn = useIsEnglish();
   const template = useTemplates([sourceTemplate])[0];
   const [notice, setNotice] = useState("");
   const [cart, setCart] = useState<number[]>([]);
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("__all__");
+  const [filter, setFilter] = useState<string>(ALL_FILTER);
   const [amount, setAmount] = useState("100");
   const [from, setFrom] = useState("USD");
   const [to, setTo] = useState("BRL");
@@ -51,16 +55,31 @@ export function TemplateDemo({ template: sourceTemplate }: Props) {
     new Intl.NumberFormat(isEn ? "en-US" : "pt-BR", { style: "currency", currency: code }).format(value);
 
   const darkDesign = ["fintech", "ai-saas", "tech", "collectibles", "crypto", "industrial", "directory"].includes(template.kind);
-  const articleCategories = [labels.all, labels.strategy, labels.design, labels.content, labels.technology];
-  const habitatFilters = [labels.all, labels.forest, labels.ocean, labels.mountain];
+  const catalogDetails = labels.catalogDetails as Record<string, string>;
+  const metrics = labels.demoMetrics;
+  const articleFilters = [
+    { value: ALL_FILTER, label: labels.all },
+    { value: "strategy", label: labels.strategy },
+    { value: "design", label: labels.design },
+    { value: "content", label: labels.content },
+    { value: "technology", label: labels.technology },
+  ];
+  const habitatFilters = [
+    { value: ALL_FILTER, label: labels.all },
+    { value: "forest", label: labels.forest },
+    { value: "ocean", label: labels.ocean },
+    { value: "mountain", label: labels.mountain },
+  ];
+  const categoryLabel = (key: string) => articleFilters.find((item) => item.value === key)?.label ?? key;
+  const habitatLabel = (key: string) => habitatFilters.find((item) => item.value === key)?.label ?? key;
 
   const filteredArticles = useMemo(() => articles.filter((article) =>
-    (filter === "__all__" || article.category === filter) &&
+    (filter === ALL_FILTER || article.categoryKey === filter) &&
     (isEn ? article.titleEn : article.title).toLocaleLowerCase().includes(query.toLocaleLowerCase())
   ), [filter, query, isEn]);
 
   const filteredCatalog = useMemo(() => catalogItems.filter((item) =>
-    (filter === "__all__" || item.group === filter) &&
+    (filter === ALL_FILTER || item.groupKey === filter) &&
     item.name.toLocaleLowerCase().includes(query.toLocaleLowerCase())
   ), [filter, query]);
 
@@ -188,23 +207,28 @@ export function TemplateDemo({ template: sourceTemplate }: Props) {
               <div className={`rounded-3xl border p-5 sm:p-7 ${darkDesign ? "border-white/10 bg-zinc-900" : "border-zinc-200 bg-white"}`}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">{labels.editorialArea}</p><h3 className="mt-1 text-xl font-bold">{labels.notesArticles}</h3>
                 <div className="relative mt-4"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={labels.searchArticle} className="w-full rounded-xl border border-current/15 bg-transparent py-3 pl-10 pr-3 text-sm" /></div>
-                <div className="mt-3 flex flex-wrap gap-2">{articleCategories.map((item, index) => { const value = index === 0 ? "__all__" : item; return <button key={item} type="button" onClick={() => setFilter(value)} className={`rounded-full border px-3 py-1.5 text-xs ${filter === value ? "border-amber-400 bg-amber-400 text-zinc-950" : "border-current/15"}`}>{item}</button>; })}</div>
-                <div className="mt-4 space-y-3">{filteredArticles.map((article) => <article key={article.title} className="rounded-xl border border-current/10 p-4"><div className="flex items-center justify-between gap-3 text-xs text-amber-600"><span>{article.category}</span><span>{article.read}</span></div><h4 className="mt-2 font-semibold">{isEn ? article.titleEn : article.title}</h4></article>)}{!filteredArticles.length && <p className="py-6 text-center text-sm opacity-60">{labels.noArticles}</p>}</div>
+                <div className="mt-3 flex flex-wrap gap-2">{articleFilters.map(({ value, label }) => <button key={value} type="button" onClick={() => setFilter(value)} aria-pressed={filter === value} className={`rounded-full border px-3 py-1.5 text-xs ${filter === value ? "border-amber-400 bg-amber-400 text-zinc-950" : "border-current/15"}`}>{label}</button>)}</div>
+                <div className="mt-4 space-y-3">{filteredArticles.map((article) => <article key={article.categoryKey} className="rounded-xl border border-current/10 p-4"><div className="flex items-center justify-between gap-3 text-xs text-amber-600"><span>{categoryLabel(article.categoryKey)}</span><span>{article.read}</span></div><h4 className="mt-2 font-semibold">{isEn ? article.titleEn : article.title}</h4></article>)}{!filteredArticles.length && <p className="py-6 text-center text-sm opacity-60">{labels.noArticles}</p>}</div>
                 <p className="mt-4 text-xs text-zinc-500">{labels.fictionalArticles}</p>
               </div>
             ) : template.kind === "catalog" || template.kind === "directory" ? (
               <div className={`rounded-3xl border p-5 sm:p-7 ${darkDesign ? "border-white/10 bg-zinc-900" : "border-zinc-200 bg-white"}`}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">{labels.interactiveCatalog}</p><h3 className="mt-1 text-xl font-bold">{labels.exploreRecords}</h3>
                 <div className="relative mt-4"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={labels.searchName} className="w-full rounded-xl border border-current/15 bg-transparent py-3 pl-10 pr-3 text-sm" /></div>
-                <div className="mt-3 flex flex-wrap gap-2">{habitatFilters.map((item, index) => { const value = index === 0 ? "__all__" : item; return <button key={item} type="button" onClick={() => setFilter(value)} className={`rounded-full border px-3 py-1.5 text-xs ${filter === value ? "border-amber-400 bg-amber-400 text-zinc-950" : "border-current/15"}`}>{item}</button>; })}</div>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">{filteredCatalog.map((item) => <article key={item.name} className="rounded-xl border border-current/10 p-4"><div className="flex h-20 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500/20 to-emerald-400/10 text-2xl font-bold">{item.name.slice(0,1)}</div><h4 className="mt-3 font-semibold">{item.name}</h4><p className="mt-1 text-xs opacity-60">{item.group} · {item.detail}</p></article>)}</div>
+                <div className="mt-3 flex flex-wrap gap-2">{habitatFilters.map(({ value, label }) => <button key={value} type="button" onClick={() => setFilter(value)} aria-pressed={filter === value} className={`rounded-full border px-3 py-1.5 text-xs ${filter === value ? "border-amber-400 bg-amber-400 text-zinc-950" : "border-current/15"}`}>{label}</button>)}</div>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">{filteredCatalog.map((item) => <article key={item.name} className="rounded-xl border border-current/10 p-4"><div className="flex h-20 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500/20 to-emerald-400/10 text-2xl font-bold">{item.name.slice(0,1)}</div><h4 className="mt-3 font-semibold">{item.name}</h4><p className="mt-1 text-xs opacity-60">{habitatLabel(item.groupKey)} · {catalogDetails[item.name] ?? ""}</p></article>)}</div>
                 {!filteredCatalog.length && <p className="py-6 text-center text-sm opacity-60">{labels.noRecords}</p>}
                 <p className="mt-4 text-xs text-zinc-500">{labels.fictionalRecords}</p>
               </div>
             ) : template.kind === "crypto" || template.kind === "industrial" || template.kind === "learning" ? (
               <div className={`rounded-3xl border p-5 sm:p-7 ${darkDesign ? "border-white/10 bg-zinc-900" : "border-zinc-200 bg-white"}`}>
                 <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wider text-amber-600">{labels.demoPanel}</p><h3 className="mt-1 text-xl font-bold">{labels.overview}</h3></div><span className="rounded-full bg-amber-400/10 px-3 py-1 text-xs text-amber-600">{labels.demo}</span></div>
-                <div className="mt-5 grid gap-3 sm:grid-cols-3">{(template.kind === "crypto" ? [["Ativos","12"],["Variação","+2,4%"],["Mercado","Simulado"]] : template.kind === "industrial" ? [["Equipamentos","24"],["Disponibilidade","98,2%"],["Alertas","03"]] : [["Cursos","08"],["Progresso","64%"],["Horas","12 h"]]).map(([label,value]) => <div key={label} className="rounded-2xl border border-current/10 p-4"><p className="text-xs opacity-60">{label}</p><p className="mt-2 text-xl font-bold">{value}</p></div>)}</div>
+                <div className="mt-5 grid gap-3 sm:grid-cols-3">{(template.kind === "crypto"
+                  ? [[metrics.assets, metrics.assetsValue], [metrics.variation, metrics.variationValue], [metrics.market, metrics.marketValue]]
+                  : template.kind === "industrial"
+                    ? [[metrics.equipment, metrics.equipmentValue], [metrics.availability, metrics.availabilityValue], [metrics.alerts, metrics.alertsValue]]
+                    : [[metrics.courses, metrics.coursesValue], [metrics.progress, metrics.progressValue], [metrics.hours, metrics.hoursValue]]
+                ).map(([label, value]) => <div key={label} className="rounded-2xl border border-current/10 p-4"><p className="text-xs opacity-60">{label}</p><p className="mt-2 text-xl font-bold">{value}</p></div>)}</div>
                 <div className="mt-4 rounded-2xl border border-current/10 p-4"><p className="text-sm font-semibold">{labels.recentActivity}</p><div className="mt-4 space-y-3">{template.features.map((feature, index) => <div key={feature} className="flex items-center gap-3 text-sm"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400/15 text-amber-600"><Check className="h-4 w-4" aria-hidden="true" /></span><span>{feature}</span><span className="ml-auto text-xs opacity-50">0{index + 1}</span></div>)}</div></div>
                 <p className="mt-4 text-xs text-zinc-500">{labels.simulatedIndicators}</p>
               </div>
