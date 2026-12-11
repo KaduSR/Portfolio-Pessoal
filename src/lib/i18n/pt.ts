@@ -1,7 +1,7 @@
 import type { Project } from "@/lib/content";
 
 export const siteContent = {
-  name: "Carlos Eduardo",
+  name: "Kadu Ribeiro",
   role: "AI Engineer | AI Integration | LLM Applications | RAG | Intelligent Systems",
   headline: "AI Engineering, integração de LLMs e desenvolvimento Full Stack para problemas reais de negócio.",
   description:
@@ -13,6 +13,7 @@ export const siteContent = {
 export const navLinks = [
   { href: "/#sobre", label: "Sobre" },
   { href: "/#projetos", label: "Projetos" },
+  { href: "/servicos", label: "Serviços" },
   { href: "/templates", label: "Templates" },
   { href: "/#certificacoes", label: "Formação" },
   { href: "/#contato", label: "Contato" },
@@ -189,7 +190,7 @@ export const contactLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/5511999999999",
+    href: "https://wa.me/5524992175577",
   },
 ];
 
@@ -408,6 +409,170 @@ export const ui = {
     success: "Mensagem enviada com sucesso.",
     error: "Não foi possível enviar agora. Tente novamente.",
     subject: "Contato do portfólio",
+  },
+  services: {
+    eyebrow: "Serviços",
+    title: "Agentes de IA para o seu negócio operar mais leve.",
+    description:
+      "Crio assistentes de WhatsApp, automações de follow-up e integrações com CRM que respondem, qualificam e mantêm o contato — sem tirar a atenção da operação.",
+    ctaWhatsapp: "Solicitar diagnóstico",
+    ctaProjects: "Ver projetos",
+    services: [
+      {
+        title: "Atendimento no WhatsApp",
+        description:
+          "Um agente que responde dúvidas, orienta o próximo passo e passa para uma pessoa quando o caso exige.",
+        points: ["Respostas rápidas", "Qualificação de lead", "Handoff claro"],
+      },
+      {
+        title: "Follow-up e CRM",
+        description:
+          "Automação de lembretes, sequências e atualização do CRM para que nenhum contato escorregue.",
+        points: ["Follow-up programado", "Integração por API", "Relatórios simples"],
+      },
+      {
+        title: "Integração de IA",
+        description:
+          "Conexão de LLM, RAG e APIs com o seu sistema, com foco em usar a IA onde ela realmente resolve.",
+        points: ["Integração customizada", "Dados e permissões", "Testes antes de publicar"],
+      },
+      {
+        title: "Página de captação",
+        description:
+          "Uma landing page ou site para receber contato e transformar visita em conversa.",
+        points: ["Estrutura de oferta", "Formulário e WhatsApp", "Rápida e responsiva"],
+      },
+    ],
+    howItWorks: {
+      eyebrow: "Como funciona",
+      title: "Do diagnóstico à operação.",
+      description:
+        "Um caminho curto, com entregas claras e sem prometer o que não vai entregar.",
+      steps: [
+        {
+          title: "Diagnóstico",
+          description:
+            "Você conta o processo; eu identifico onde a IA faz diferença e o que não vale automatizar.",
+        },
+        {
+          title: "Proposta",
+          description: "Escopo, prazo e entregas claros, sem surpresa.",
+        },
+        {
+          title: "Protótipo",
+          description:
+            "Testamos o fluxo com dados reais ou de demonstração antes de ir para produção.",
+        },
+        {
+          title: "Publicação",
+          description:
+            "Implemento, conecto e acompanho os primeiros resultados; ajusto o que não estiver funcionando.",
+        },
+      ],
+    },
+    forWho: {
+      eyebrow: "Para quem",
+      title: "Negócios que perdem tempo com o que pode ser automatizado.",
+      description:
+        "Se você já atende clientes, vende ou processa informações, provavelmente há um ponto para começar.",
+      items: [
+        {
+          title: "Clínicas e consultorias",
+          description: "Agendamento, dúvidas e follow-up de pacientes e clientes.",
+        },
+        {
+          title: "Comércios e prestadores",
+          description: "Orçamentos, prazos e manutenção do relacionamento.",
+        },
+        {
+          title: "Times de vendas",
+          description: "Qualificação, follow-up e organização do funil.",
+        },
+        {
+          title: "Processos repetitivos",
+          description:
+            "Tarefas que consomem tempo e podem ser organizadas por automação.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Prova",
+      title: "Projetos com problema real.",
+      description:
+        "Desenvolvimentos que conectam IA, automação e operações reais — não apenas protótipos de demonstração.",
+      link: "Ver o portfólio completo",
+      note: "Cada projeto teve um objetivo operacional: resolver um problema específico.",
+    },
+    plans: {
+      eyebrow: "Planos",
+      title: "Comece pelo caminho mais curto.",
+      description:
+        "Todos os planos começam com um diagnóstico. O escopo é definido depois que entendemos o processo.",
+      items: [
+        {
+          name: "Diagnóstico",
+          description:
+            "Uma conversa e um mapa do processo. Você sai com prioridades e uma proposta.",
+          points: ["Levantamento do processo", "Prioridades", "Proposta de escopo"],
+          cta: "Solicitar diagnóstico",
+        },
+        {
+          name: "Atendimento",
+          description:
+            "Um agente de WhatsApp para dúvidas, qualificação e agendamento.",
+          points: ["Fluxo definido", "Respostas com seu conteúdo", "Handoff para humano"],
+          cta: "Quero atendimento automatizado",
+        },
+        {
+          name: "Automação completa",
+          description: "Follow-up, CRM e integrações em um fluxo conectado.",
+          points: ["Processo mapeado", "Integrações", "Acompanhamento inicial"],
+          cta: "Quero uma automação",
+        },
+      ],
+      note: "Sem cobrança por simulação. O diagnóstico é o primeiro passo.",
+    },
+    faq: {
+      eyebrow: "Dúvidas",
+      title: "Perguntas comuns.",
+      description:
+        "Se ficar algo além destas respostas, me conte; ajustamos a proposta.",
+      items: [
+        {
+          question: "Preciso ter um software novo?",
+          answer:
+            "Não. A maioria dos casos se encaixa no que você já usa — WhatsApp, CRM, planilhas e APIs. Quando faltar uma integração, ela é definida na proposta.",
+        },
+        {
+          question: "Como funciona o atendimento pelo WhatsApp?",
+          answer:
+            "O agente responde dentro do seu número, usa seu conteúdo e diretrizes. Casos sensíveis vão para uma pessoa, com uma transferência clara.",
+        },
+        {
+          question: "Quanto tempo leva?",
+          answer:
+            "O diagnóstico é rápido. O prazo da execução depende do escopo; a proposta traz prazo e entregas.",
+        },
+        {
+          question: "Você substitui minha equipe?",
+          answer:
+            "Não. A automação reduz trabalho repetitivo e mantém a pessoa no que realmente importa.",
+        },
+        {
+          question: "Meus dados ficam seguros?",
+          answer:
+            "Definimos a base, as permissões e o que será processado antes de conectar. A ideia é usar o mínimo necessário para a tarefa.",
+        },
+      ],
+    },
+    cta: {
+      eyebrow: "Próximo passo",
+      title: "Comece com um diagnóstico.",
+      description:
+        "Conte o processo e o que mais consome tempo. Você volta com o que faz sentido e o que não.",
+      button: "Falar no WhatsApp",
+      secondary: "Enviar e-mail",
+    },
   },
   footer: {
     copyright: "© 2026 Kadu Ribeiro. Todos os direitos reservados.",

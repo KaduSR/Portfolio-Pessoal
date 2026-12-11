@@ -5,6 +5,7 @@ export const dynamic = "force-static";
 
 const staticPages = [
   { path: "", changeFrequency: "monthly" as const, priority: 1 },
+  { path: "/servicos", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/templates", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/politica-de-privacidade", changeFrequency: "yearly" as const, priority: 0.2 },
   { path: "/termos-de-servico", changeFrequency: "yearly" as const, priority: 0.2 },

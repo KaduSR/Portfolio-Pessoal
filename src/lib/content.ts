@@ -14,7 +14,7 @@ export interface Project {
 }
 
 export const siteContent = {
-  name: "Carlos Eduardo",
+  name: "Kadu Ribeiro",
   role: "AI Engineer | AI Integration | LLM Applications | RAG | Intelligent Systems",
   headline: "AI Engineering, integração de LLMs e desenvolvimento Full Stack para problemas reais de negócio.",
   description:
@@ -26,6 +26,7 @@ export const siteContent = {
 export const navLinks = [
   { href: "/#sobre", label: "Sobre" },
   { href: "/#projetos", label: "Projetos" },
+  { href: "/servicos", label: "Serviços" },
   { href: "/templates", label: "Templates" },
   { href: "/#certificacoes", label: "Formação" },
   { href: "/#contato", label: "Contato" },

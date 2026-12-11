@@ -1,7 +1,7 @@
 import type { Project } from "@/lib/content";
 
 export const siteContent = {
-  name: "Carlos Eduardo",
+  name: "Kadu Ribeiro",
   role: "AI Engineer | AI Integration | LLM Applications | RAG | Intelligent Systems",
   headline: "AI Engineering, LLM Integration and Full Stack development for real business problems.",
   description:
@@ -13,6 +13,7 @@ export const siteContent = {
 export const navLinks = [
   { href: "/#sobre", label: "About" },
   { href: "/#projetos", label: "Projects" },
+  { href: "/servicos", label: "Services" },
   { href: "/templates", label: "Templates" },
   { href: "/#certificacoes", label: "Education" },
   { href: "/#contato", label: "Contact" },
@@ -189,7 +190,7 @@ export const contactLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/5511999999999",
+    href: "https://wa.me/5524992175577",
   },
 ];
 
@@ -408,6 +409,170 @@ export const ui = {
     success: "Message sent successfully.",
     error: "Unable to send right now. Please try again.",
     subject: "Portfolio contact",
+  },
+  services: {
+    eyebrow: "Services",
+    title: "AI agents that make your business run lighter.",
+    description:
+      "I build WhatsApp assistants, follow-up automations and CRM integrations that respond, qualify and keep the conversation — without pulling attention away from operations.",
+    ctaWhatsapp: "Request a diagnostic",
+    ctaProjects: "View projects",
+    services: [
+      {
+        title: "WhatsApp support",
+        description:
+          "An agent that answers questions, guides the next step and hands off to a person when the case requires it.",
+        points: ["Fast replies", "Lead qualification", "Clear handoff"],
+      },
+      {
+        title: "Follow-up and CRM",
+        description:
+          "Automated reminders, sequences and CRM updates so no contact slips through the cracks.",
+        points: ["Scheduled follow-up", "API integration", "Simple reports"],
+      },
+      {
+        title: "AI integration",
+        description:
+          "Connect LLMs, RAG and APIs with your system, focusing on where AI genuinely solves the problem.",
+        points: ["Custom integration", "Data and permissions", "Testing before launch"],
+      },
+      {
+        title: "Capture page",
+        description:
+          "A landing page or website to receive inquiries and turn a visit into a conversation.",
+        points: ["Offer structure", "Forms and WhatsApp", "Fast and responsive"],
+      },
+    ],
+    howItWorks: {
+      eyebrow: "How it works",
+      title: "From diagnosis to operation.",
+      description:
+        "A short path with clear deliverables and no promises beyond what will be delivered.",
+      steps: [
+        {
+          title: "Diagnosis",
+          description:
+            "You describe the process; I identify where AI makes a difference and what is not worth automating.",
+        },
+        {
+          title: "Proposal",
+          description: "Scope, timeline and deliverables, clearly defined.",
+        },
+        {
+          title: "Prototype",
+          description:
+            "We test the flow with real or demo data before going to production.",
+        },
+        {
+          title: "Launch",
+          description:
+            "I implement, connect and monitor the first results; I adjust what is not working.",
+        },
+      ],
+    },
+    forWho: {
+      eyebrow: "Who it is for",
+      title: "Businesses losing time on work that can be automated.",
+      description:
+        "If you already serve clients, sell or process information, there is probably a place to start.",
+      items: [
+        {
+          title: "Clinics and consultancies",
+          description: "Scheduling, questions and follow-up with patients and clients.",
+        },
+        {
+          title: "Shops and freelancers",
+          description: "Quotes, deadlines and relationship maintenance.",
+        },
+        {
+          title: "Sales teams",
+          description: "Qualification, follow-up and funnel organization.",
+        },
+        {
+          title: "Repetitive processes",
+          description:
+            "Tasks that consume time and can be organized through automation.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof",
+      title: "Projects with a real problem.",
+      description:
+        "Builds that connect AI, automation and real operations — not just demo prototypes.",
+      link: "View the full portfolio",
+      note: "Every project had an operational goal: solving a specific problem.",
+    },
+    plans: {
+      eyebrow: "Plans",
+      title: "Start with the shortest path.",
+      description:
+        "All plans start with a diagnosis. The scope is defined after we understand the process.",
+      items: [
+        {
+          name: "Diagnosis",
+          description:
+            "A conversation and a process map. You leave with priorities and a proposal.",
+          points: ["Process discovery", "Priorities", "Scope proposal"],
+          cta: "Request a diagnostic",
+        },
+        {
+          name: "Support",
+          description:
+            "A WhatsApp agent for questions, qualification and scheduling.",
+          points: ["Defined flow", "Answers with your content", "Human handoff"],
+          cta: "I want automated support",
+        },
+        {
+          name: "Complete automation",
+          description: "Follow-up, CRM and integrations in one connected flow.",
+          points: ["Mapped process", "Integrations", "Initial support"],
+          cta: "I want an automation",
+        },
+      ],
+      note: "No charge for simulation. The diagnosis is the first step.",
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Common questions.",
+      description:
+        "If something is not covered here, tell me; we will adjust the proposal.",
+      items: [
+        {
+          question: "Do I need new software?",
+          answer:
+            "No. Most cases fit what you already use — WhatsApp, CRM, spreadsheets and APIs. When an integration is missing, it is defined in the proposal.",
+        },
+        {
+          question: "How does WhatsApp support work?",
+          answer:
+            "The agent replies within your number, using your content and guidelines. Sensitive cases go to a person, with a clear transfer.",
+        },
+        {
+          question: "How long does it take?",
+          answer:
+            "The diagnosis is quick. Delivery time depends on scope; the proposal includes timeline and deliverables.",
+        },
+        {
+          question: "Do you replace my team?",
+          answer:
+            "No. Automation reduces repetitive work and keeps people focused on what really matters.",
+        },
+        {
+          question: "Are my data safe?",
+          answer:
+            "We define the source, permissions and what will be processed before connecting. The goal is to use the minimum necessary for the task.",
+        },
+      ],
+    },
+    cta: {
+      eyebrow: "Next step",
+      title: "Start with a diagnostic.",
+      description:
+        "Tell me the process and what consumes the most time. You will come back with what makes sense and what does not.",
+      button: "Chat on WhatsApp",
+      secondary: "Send email",
+    },
   },
   footer: {
     copyright: "© 2026 Kadu Ribeiro. All rights reserved.",

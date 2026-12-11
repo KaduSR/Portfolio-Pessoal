@@ -22,9 +22,17 @@ export function SectionHeading({
   );
 }
 
-export function GlassCard({ children }: { children: ReactNode }) {
+export function GlassCard({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl shadow-zinc-300/30 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:shadow-black/20">
+    <div
+      className={`rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl shadow-zinc-300/30 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:shadow-black/20 ${className}`}
+    >
       {children}
     </div>
   );
