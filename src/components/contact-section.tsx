@@ -1,6 +1,6 @@
 import { useContent } from "@/lib/i18n/hooks";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { ContactForm } from "@/components/contact-form";
+import { CentralEmbed } from "@/components/central-embed";
 import { GlassCard, SectionHeading } from "@/components/section-heading";
 
 export function ContactSection() {
@@ -49,7 +49,7 @@ export function ContactSection() {
           </GlassCard>
 
           <GlassCard>
-            <ContactForm />
+            <CentralEmbed />
           </GlassCard>
         </div>
       </div>
