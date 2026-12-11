@@ -511,7 +511,6 @@ export const ui = {
       items: [
         {
           name: "Diagnóstico",
-          price: "Sob medida",
           description:
             "Uma conversa e um mapa do processo. Você sai com prioridades e uma proposta.",
           points: ["Levantamento do processo", "Prioridades", "Proposta de escopo"],
@@ -519,7 +518,6 @@ export const ui = {
         },
         {
           name: "Atendimento",
-          price: "A partir de R$ 497/mês",
           description:
             "Um agente de WhatsApp para dúvidas, qualificação e agendamento.",
           points: ["Fluxo definido", "Respostas com seu conteúdo", "Handoff para humano"],
@@ -527,7 +525,6 @@ export const ui = {
         },
         {
           name: "Automação completa",
-          price: "Sob medida",
           description: "Follow-up, CRM e integrações em um fluxo conectado.",
           points: ["Processo mapeado", "Integrações", "Acompanhamento inicial"],
           cta: "Quero uma automação",
