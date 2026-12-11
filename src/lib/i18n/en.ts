@@ -190,7 +190,7 @@ export const contactLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/5524992175577",
+    href: "https://wa.me/5524981721736",
   },
 ];
 
@@ -511,6 +511,7 @@ export const ui = {
       items: [
         {
           name: "Diagnosis",
+          price: "Custom",
           description:
             "A conversation and a process map. You leave with priorities and a proposal.",
           points: ["Process discovery", "Priorities", "Scope proposal"],
@@ -518,6 +519,7 @@ export const ui = {
         },
         {
           name: "Support",
+          price: "From R$ 497/month",
           description:
             "A WhatsApp agent for questions, qualification and scheduling.",
           points: ["Defined flow", "Answers with your content", "Human handoff"],
@@ -525,6 +527,7 @@ export const ui = {
         },
         {
           name: "Complete automation",
+          price: "Custom",
           description: "Follow-up, CRM and integrations in one connected flow.",
           points: ["Mapped process", "Integrations", "Initial support"],
           cta: "I want an automation",

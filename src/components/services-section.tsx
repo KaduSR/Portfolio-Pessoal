@@ -345,7 +345,10 @@ export function ServicesSection() {
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
+                  <p className="mt-2 text-sm font-semibold text-amber-700 dark:text-amber-300">
+                    {item.price}
+                  </p>
+                  <p className="mt-2 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
                     {item.description}
                   </p>
                   <ul className="mt-5 space-y-2">
