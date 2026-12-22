@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, Code2, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Search, Sparkles } from "lucide-react";
 import { siteTemplates, templateCategories } from "@/lib/templates";
 import { useContent, useTemplates } from "@/lib/i18n/hooks";
 
@@ -115,32 +115,65 @@ export function TemplateCatalog() {
                 key={template.slug}
                 className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-xl hover:shadow-zinc-300/30 dark:border-white/10 dark:bg-zinc-900 dark:hover:shadow-black/20"
               >
-                <div className={`relative overflow-hidden bg-gradient-to-br p-5 ${template.accent}`}>
-                  <div className="flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-zinc-950 p-4 text-white shadow-lg">
-                    <div className="flex items-center justify-between gap-3">
+                <div className={`relative overflow-hidden bg-gradient-to-br p-4 sm:p-5 ${template.accent}`}>
+                  <div className="overflow-hidden rounded-2xl border border-white/40 bg-white/95 p-4 shadow-lg dark:border-white/10 dark:bg-zinc-950/95">
+                    <div className="flex items-center justify-between gap-3 border-b border-zinc-200 pb-3 dark:border-white/10">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-300 font-bold text-zinc-950">{template.mark}</span>
-                        <span className="text-xs font-bold tracking-[0.18em]">{template.brand}</span>
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-300 text-xs font-bold text-zinc-950">{template.mark}</span>
+                        <span className="truncate text-[10px] font-bold tracking-[0.14em] text-zinc-800 dark:text-zinc-100">{template.brand}</span>
                       </div>
-                      <span className="rounded-full border border-white/15 px-2 py-1 text-[9px] uppercase tracking-wider text-zinc-300">{labels.preview}</span>
+                      <span className="rounded-full border border-zinc-200 px-2 py-1 text-[9px] font-medium uppercase tracking-wider text-zinc-500 dark:border-white/10 dark:text-zinc-400">{labels.preview}</span>
                     </div>
-                    <div className="max-w-[85%]">
-                      <div className="mb-2 h-1.5 w-12 rounded-full bg-amber-300" />
-                      <p className="line-clamp-2 text-lg font-semibold leading-tight sm:text-xl">{template.tagline}</p>
-                      <div className="mt-4 flex gap-2">
-                        <span className="h-2 w-14 rounded-full bg-white/80" />
-                        <span className="h-2 w-9 rounded-full bg-white/20" />
+
+                    <div className="mt-4 grid min-h-[120px] grid-cols-[1.1fr_0.9fr] gap-3">
+                      <div className="flex min-w-0 flex-col justify-center">
+                        <span className="w-fit rounded-full bg-amber-400/15 px-2 py-1 text-[8px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-200">{template.displayCategory}</span>
+                        <p className="mt-3 line-clamp-2 text-sm font-bold leading-tight text-zinc-900 dark:text-white">{template.tagline}</p>
+                        <div className="mt-3 flex gap-1.5">
+                          <span className="h-2 w-12 rounded-full bg-amber-400" />
+                          <span className="h-2 w-8 rounded-full bg-zinc-200 dark:bg-white/15" />
+                        </div>
+                      </div>
+
+                      <div className="flex min-w-0 flex-col gap-2">
+                        {template.kind === "shop" ? (
+                          <div className="grid grid-cols-2 gap-2">
+                            <span className="aspect-square rounded-lg bg-amber-100 dark:bg-amber-400/15" />
+                            <span className="aspect-square rounded-lg bg-rose-100 dark:bg-rose-400/15" />
+                            <span className="h-2 rounded-full bg-zinc-200 dark:bg-white/15" />
+                            <span className="h-2 rounded-full bg-zinc-200 dark:bg-white/15" />
+                          </div>
+                        ) : ["clinic", "psychology", "fitness", "course", "learning", "language"].includes(template.kind) ? (
+                          <>
+                            <span className="h-12 rounded-xl bg-emerald-100 dark:bg-emerald-400/10" />
+                            <span className="h-3 w-4/5 rounded-full bg-zinc-200 dark:bg-white/15" />
+                            <span className="h-3 w-3/5 rounded-full bg-zinc-200 dark:bg-white/15" />
+                          </>
+                        ) : ["fintech", "crypto", "currency", "industrial", "weather"].includes(template.kind) ? (
+                          <>
+                            <div className="grid grid-cols-2 gap-2">
+                              <span className="h-9 rounded-lg bg-sky-100 dark:bg-sky-400/10" />
+                              <span className="h-9 rounded-lg bg-violet-100 dark:bg-violet-400/10" />
+                            </div>
+                            <span className="h-8 rounded-lg bg-zinc-100 dark:bg-white/5" />
+                            <div className="flex h-5 items-end gap-1">
+                              <span className="h-2/3 flex-1 rounded-t bg-amber-300" />
+                              <span className="h-full flex-1 rounded-t bg-amber-400" />
+                              <span className="h-1/2 flex-1 rounded-t bg-amber-200" />
+                              <span className="h-4/5 flex-1 rounded-t bg-amber-300" />
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <span className="h-12 rounded-xl bg-zinc-100 dark:bg-white/5" />
+                            <span className="h-3 rounded-full bg-zinc-200 dark:bg-white/15" />
+                            <span className="h-3 w-4/5 rounded-full bg-zinc-200 dark:bg-white/15" />
+                          </>
+                        )}
                       </div>
                     </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      <span className="h-7 rounded-lg border border-white/10 bg-white/5" />
-                      <span className="h-7 rounded-lg border border-white/10 bg-white/5" />
-                      <span className="h-7 rounded-lg border border-white/10 bg-white/5" />
-                    </div>
+                    <p className="mt-3 text-[9px] text-zinc-400 dark:text-zinc-500">{labels.demoData}</p>
                   </div>
-                  <span className="absolute right-7 top-7 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white backdrop-blur">
-                    <Code2 className="h-4 w-4" aria-hidden="true" />
-                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
