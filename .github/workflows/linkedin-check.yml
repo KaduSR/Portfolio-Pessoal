@@ -1,9 +1,19 @@
-name: Check for LinkedIn Profile Updates
+name: Check portfolio profile freshness
 
 on:
   schedule:
-    - cron: '0 0 * * 1'  # Every Monday at midnight
-  workflow_dispatch:      # Allow manual trigger
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/lib/i18n/pt.ts"
+      - "src/lib/i18n/en.ts"
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   check-update:
@@ -14,66 +24,63 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Get last commit date for content.ts
-        id: last_commit
-        run: |
-          LAST_CHANGE=$(git log -1 --format="%ai" -- src/lib/content.ts 2>/dev/null || echo "never")
-          echo "last_change=$LAST_CHANGE" >> $GITHUB_ENV
-
-      - name: Create Issue if content has not been updated recently
-        run: |
-          echo "Checking dates..."
-          echo "Last content change: ${{ env.last_change }}"
-
-      - name: Check and notify
+      - name: Check localized profile data
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const { execSync } = require('child_process');
+            const { execFileSync } = require("node:child_process");
 
-            // Get last change date of content.ts
-            let lastChange;
-            try {
-              lastChange = execSync('git log -1 --format="%ai" -- src/lib/content.ts').toString().trim();
-            } catch (e) {
-              lastChange = 'never';
+            const lastChange = execFileSync(
+              "git",
+              ["log", "-1", "--format=%cs", "--", "src/lib/i18n/pt.ts", "src/lib/i18n/en.ts"],
+              { encoding: "utf8" },
+            ).trim();
+
+            if (!lastChange) {
+              core.warning("Could not determine the last profile-content update.");
+              return;
             }
 
-            if (!lastChange || lastChange === 'never') {
-              return; // First run
+            const lastDate = new Date(`${lastChange}T00:00:00Z`);
+            const daysSinceUpdate = Math.floor((Date.now() - lastDate.getTime()) / 86_400_000);
+
+            core.info(`Localized profile content last changed on ${lastChange} (${daysSinceUpdate} days ago).`);
+
+            if (daysSinceUpdate <= 30) {
+              core.info("Profile content is recent. No action is required.");
+              return;
             }
 
-            const lastDate = new Date(lastChange);
-            const now = new Date();
-            const daysSinceUpdate = Math.floor((now - lastDate) / (1000 * 60 * 60 * 24));
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const title = "Review portfolio profile against LinkedIn";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: "open",
+              per_page: 100,
+            });
 
-            console.log(`Content last updated: ${lastChange}`);
-            console.log(`Days since last update: ${daysSinceUpdate}`);
-
-            if (daysSinceUpdate > 30) {
-              const { data: issues } = await github.rest.issues.listForRepo({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                state: 'open',
-                labels: ['update-portfolio']
-              });
-
-              if (issues.length === 0) {
-                await github.rest.issues.create({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  title: '📝 Seu perfil do LinkedIn pode estar desatualizado no portfólio',
-                  labels: ['update-portfolio'],
-                  body: `Seu portfólio não é atualizado automaticamente com seu LinkedIn há **${daysSinceUpdate} dias**.
-
-Para manter tudo alinhado:
-1. Acesse seu [LinkedIn](https://linkedin.com/in/kaduesr)
-2. Compare com \`src/lib/content.ts\`
-3. Edite o arquivo com as novidades
-4. Faça deploy
-
-_Esta issue foi gerada automaticamente pelo GitHub Actions._`
-                });
-              }
+            if (issues.some((issue) => issue.title === title)) {
+              core.info("An open profile-review issue already exists.");
+              return;
             }
+
+            await github.rest.issues.create({
+              owner,
+              repo,
+              title,
+              body: [
+                "O conteúdo profissional do portfólio não é revisado há mais de 30 dias.",
+                "",
+                "Compare as informações do LinkedIn com os arquivos:",
+                "- `src/lib/i18n/pt.ts`",
+                "- `src/lib/i18n/en.ts`",
+                "",
+                "Revise cargos, datas, formação, projetos, tecnologias e links antes de atualizar o site.",
+                "",
+                "[Abrir LinkedIn](https://www.linkedin.com/in/kaduesr/)",
+              ].join("\n"),
+            });
+
+            core.info("Created a portfolio profile-review issue.");
