@@ -19,21 +19,21 @@ jobs:
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: \${{ github.actor }}
-          password: \${{ secrets.GITHUB_TOKEN }}
+          username: ${{ github.actor}}
+          password: ${{ secrets.GITHUB_TOKEN}}
       - uses: docker/build-push-action@v6
         with:
           context: ./apps/kadu-menu-demo
           push: true
           tags: |
             ghcr.io/kadusr/kadu-menu-demo:latest
-            ghcr.io/kadusr/kadu-menu-demo:\${{ github.sha }}
+            ghcr.io/kadusr/kadu-menu-demo:${{ github.sha}}
           labels: |
             org.opencontainers.image.source=https://github.com/KaduSR/Portfolio-Pessoal
             org.opencontainers.image.description=Kadu Dev restaurant menu demo
       - name: Make GHCR package public
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token}}
         run: gh api --method PATCH /user/packages/container/kadu-menu-demo/visibility -f visibility=public
   agenda:
     runs-on: ubuntu-latest
@@ -43,19 +43,19 @@ jobs:
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: \${{ github.actor }}
-          password: \${{ secrets.GITHUB_TOKEN }}
+          username: ${{ github.actor}}
+          password: ${{ secrets.GITHUB_TOKEN}}
       - uses: docker/build-push-action@v6
         with:
           context: ./apps/kadu-agenda-demo
           push: true
           tags: |
             ghcr.io/kadusr/kadu-agenda-demo:latest
-            ghcr.io/kadusr/kadu-agenda-demo:\${{ github.sha }}
+            ghcr.io/kadusr/kadu-agenda-demo:${{ github.sha}}
           labels: |
             org.opencontainers.image.source=https://github.com/KaduSR/Portfolio-Pessoal
             org.opencontainers.image.description=Kadu Dev appointment demo
       - name: Make GHCR package public
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token}}
         run: gh api --method PATCH /user/packages/container/kadu-agenda-demo/visibility -f visibility=public
