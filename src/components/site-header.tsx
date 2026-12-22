@@ -38,7 +38,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            href="https://zx-central.srv1767777.hstgr.cloud/login"
+            href="/#contato"
             className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
           >
             Central
@@ -77,7 +77,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              href="https://zx-central.srv1767777.hstgr.cloud/login"
+              href="/#contato"
               onClick={() => setOpen(false)}
               className="inline-flex items-center justify-center rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
             >
