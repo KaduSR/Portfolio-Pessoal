@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kadu_menu
+      POSTGRES_USER: kadu_menu
+      POSTGRES_PASSWORD: \${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - kadu-menu-postgres-data:/var/lib/postgresql/data
+    networks: [menu-data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kadu_menu -d kadu_menu"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+  app:
+    image: ghcr.io/kadusr/kadu-menu-demo:latest
+    pull_policy: always
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://kadu_menu:\${DB_PASSWORD:?DB_PASSWORD is required}@db:5432/kadu_menu
+    networks: [traefik-proxy, menu-data]
+    labels:
+      - "traefik.enable=true"
+      - 'traefik.http.routers.kadu-menu.rule=Host(\`menu.kadudev.com\`)'
+      - "traefik.http.routers.kadu-menu.entrypoints=websecure"
+      - "traefik.http.routers.kadu-menu.tls=true"
+      - "traefik.http.routers.kadu-menu.tls.certresolver=letsencrypt"
+      - "traefik.http.services.kadu-menu.loadbalancer.server.port=3000"
+      - "traefik.docker.network=traefik-proxy"
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  traefik-proxy:
+    external: true
+    name: traefik-proxy
+  menu-data:
+    internal: true
+volumes:
+  kadu-menu-postgres-data:
+    name: kadu-menu-postgres-data

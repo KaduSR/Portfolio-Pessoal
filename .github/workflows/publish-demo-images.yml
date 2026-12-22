@@ -1,0 +1,61 @@
+name: Publish Kadu Dev demo images
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/kadu-menu-demo/**"
+      - "apps/kadu-agenda-demo/**"
+      - ".github/workflows/publish-demo-images.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  menu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: \${{ github.actor }}
+          password: \${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./apps/kadu-menu-demo
+          push: true
+          tags: |
+            ghcr.io/kadusr/kadu-menu-demo:latest
+            ghcr.io/kadusr/kadu-menu-demo:\${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/KaduSR/Portfolio-Pessoal
+            org.opencontainers.image.description=Kadu Dev restaurant menu demo
+      - name: Make GHCR package public
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: gh api --method PATCH /user/packages/container/kadu-menu-demo/visibility -f visibility=public
+  agenda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: \${{ github.actor }}
+          password: \${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./apps/kadu-agenda-demo
+          push: true
+          tags: |
+            ghcr.io/kadusr/kadu-agenda-demo:latest
+            ghcr.io/kadusr/kadu-agenda-demo:\${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/KaduSR/Portfolio-Pessoal
+            org.opencontainers.image.description=Kadu Dev appointment demo
+      - name: Make GHCR package public
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: gh api --method PATCH /user/packages/container/kadu-agenda-demo/visibility -f visibility=public

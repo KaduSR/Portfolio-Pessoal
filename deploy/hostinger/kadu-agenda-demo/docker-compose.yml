@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kadu_agenda
+      POSTGRES_USER: kadu_agenda
+      POSTGRES_PASSWORD: \${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - kadu-agenda-postgres-data:/var/lib/postgresql/data
+    networks: [agenda-data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kadu_agenda -d kadu_agenda"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+  app:
+    image: ghcr.io/kadusr/kadu-agenda-demo:latest
+    pull_policy: always
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://kadu_agenda:\${DB_PASSWORD:?DB_PASSWORD is required}@db:5432/kadu_agenda
+    networks: [traefik-proxy, agenda-data]
+    labels:
+      - "traefik.enable=true"
+      - 'traefik.http.routers.kadu-agenda.rule=Host(\`agenda.kadudev.com\`)'
+      - "traefik.http.routers.kadu-agenda.entrypoints=websecure"
+      - "traefik.http.routers.kadu-agenda.tls=true"
+      - "traefik.http.routers.kadu-agenda.tls.certresolver=letsencrypt"
+      - "traefik.http.services.kadu-agenda.loadbalancer.server.port=3000"
+      - "traefik.docker.network=traefik-proxy"
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+networks:
+  traefik-proxy:
+    external: true
+    name: traefik-proxy
+  agenda-data:
+    internal: true
+volumes:
+  kadu-agenda-postgres-data:
+    name: kadu-agenda-postgres-data
