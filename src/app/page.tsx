@@ -33,7 +33,7 @@ export default function Home() {
         name: siteContent.name,
         url: "https://kadudev.com/",
         image: "https://kadudev.com/images/profile-suit.jpg",
-        jobTitle: "AI Engineer",
+        jobTitle: "Desenvolvedor Full Stack",
         description: siteContent.description,
         email: `mailto:${siteContent.email}`,
         address: {
