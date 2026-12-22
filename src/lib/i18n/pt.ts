@@ -2,10 +2,10 @@ import type { Project } from "@/lib/content";
 
 export const siteContent = {
   name: "Kadu Ribeiro",
-  role: "AI Engineer | AI Integration | LLM Applications | RAG | Intelligent Systems",
-  headline: "AI Engineering, integração de LLMs e desenvolvimento Full Stack para problemas reais de negócio.",
+  role: "Desenvolvedor Full Stack • Web, APIs e integrações",
+  headline: "Desenvolvimento web e integrações para resolver problemas de negócio.",
   description:
-    "AI Engineer com base em Software Engineering e experiência em aplicações Full Stack, integração de APIs, bancos de dados e automação. Atuo na interseção entre inteligência artificial, desenvolvimento de software e operações de telecomunicações. Desenvolvi o Fiber.AI com Google Gemini API, recursos de autoatendimento, geração dinâmica de PDFs e consulta de status da rede. Trabalho com JavaScript, TypeScript, React, Next.js, Node.js, APIs REST, PostgreSQL, MongoDB, Docker, Git e CI/CD. Também aplico experiência em telecomunicações, CRM e processos operacionais para transformar necessidades de negócio em soluções digitais.",
+    "Desenvolvo aplicações web, painéis administrativos e integrações entre sistemas. Trabalho com React, Next.js, TypeScript, Node.js e APIs REST. Minha experiência em telecomunicações e operações ajuda a transformar processos reais em requisitos claros e soluções que funcionam no dia a dia. Também aplico IA generativa quando existe um caso de uso concreto, como no Fiber.AI.",
   location: "Brasil",
   email: "kaduribeiro@kadudev.com",
 };
@@ -20,39 +20,24 @@ export const navLinks = [
 ];
 
 export const highlights = [
-  {
-    value: "10+",
-    label: "anos em telecom e operações",
-  },
-  {
-    value: "Full Stack",
-    label: "web e integrações",
-  },
-  {
-    value: "IA + APIs",
-    label: "integração de sistemas",
-  },
+  { value: "10+", label: "anos em telecom e operações" },
+  { value: "React · Next.js", label: "aplicações web" },
+  { value: "APIs · Automação", label: "integração de sistemas" },
 ];
 
 export const hardSkills = [
-  { name: "React", category: "Frontend", description: "Interfaces componentizadas e experiências interativas" },
-  { name: "Next.js", category: "Frontend", description: "App Router, renderização e exportação estática" },
-  { name: "TypeScript", category: "Frontend", description: "Aplicações tipadas, previsíveis e escaláveis" },
-  { name: "Tailwind CSS", category: "Frontend", description: "Interfaces responsivas e sistemas visuais consistentes" },
-  { name: "Node.js", category: "Backend", description: "APIs, automações e integração de serviços" },
-  { name: "PostgreSQL", category: "Dados", description: "Modelagem relacional e persistência de dados" },
-  { name: "Prisma ORM", category: "Dados", description: "Acesso tipado ao banco e modelagem de entidades" },
-  { name: "Google Gemini API", category: "IA", description: "Integração de IA generativa em aplicações web" },
-  { name: "jsPDF", category: "Integrações", description: "Geração dinâmica de documentos PDF" },
-  { name: "APIs REST", category: "Backend", description: "Consumo e integração entre plataformas" },
-  { name: "MongoDB", category: "Dados", description: "Banco de dados não relacional" },
-  { name: "Automação", category: "Backend", description: "Otimização de processos e fluxos operacionais" },
-  { name: "Git e GitHub", category: "Engenharia", description: "Versionamento e colaboração no desenvolvimento" },
-  { name: "GitHub Actions", category: "Engenharia", description: "Integração, entrega e publicação contínuas" },
-  { name: "Docker", category: "Engenharia", description: "Ambientes reproduzíveis e containerização" },
-  { name: "Figma e UX/UI", category: "Produto", description: "Pesquisa, prototipação e design centrado nas pessoas" },
-  { name: "Design Systems", category: "Produto", description: "Componentes, padrões visuais e consistência de produto" },
-  { name: "Telecom e redes", category: "Domínio", description: "Operações, suporte técnico e fibra óptica" },
+  { name: "React", category: "Frontend", description: "Interfaces e componentes reutilizáveis" },
+  { name: "Next.js", category: "Frontend", description: "Aplicações web e rotas" },
+  { name: "TypeScript", category: "Frontend", description: "Tipagem e organização do código" },
+  { name: "JavaScript", category: "Frontend", description: "Interações e lógica de aplicações" },
+  { name: "Tailwind CSS", category: "Frontend", description: "Layouts responsivos e consistência visual" },
+  { name: "Node.js", category: "Backend", description: "Serviços, APIs e automações" },
+  { name: "APIs REST", category: "Integrações", description: "Comunicação entre sistemas" },
+  { name: "PostgreSQL", category: "Dados", description: "Modelagem e consultas relacionais" },
+  { name: "Firebase", category: "Dados", description: "Serviços gerenciados e integração" },
+  { name: "Docker", category: "Engenharia", description: "Ambientes e publicação de aplicações" },
+  { name: "Google Gemini API", category: "IA aplicada", description: "Integração de IA em funcionalidades específicas" },
+  { name: "Git e GitHub", category: "Engenharia", description: "Versionamento e colaboração" },
 ];
 
 export const softSkills = [
@@ -84,94 +69,94 @@ export const softSkills = [
 
 export const journey = [
   {
-    title: "AI Engineer | Software Engineering — Pion G Plus",
+    title: "Desenvolvedor de Software — Pion G Plus",
     period: "Ago/2026 — Atualmente",
     description:
-      "Desenvolvimento e evolução do sistema ERP, aplicações Full Stack com JavaScript, TypeScript, React.js e Node.js, APIs REST e persistência com PostgreSQL. Atuação com testes de software, code reviews, análise de requisitos, refatoração, Git e Docker.",
+      "Desenvolvimento e evolução de aplicações internas, módulos de gestão e integrações. Atuação com JavaScript, TypeScript, React, Node.js, APIs REST e PostgreSQL, além de análise de requisitos, testes, revisão de código e Docker.",
   },
   {
-    title: "AI Engineer | AI Integration — Nexus Flow Tech",
+    title: "Tech Lead — Nexus Flow Tech",
     period: "Mai/2026 — Atualmente",
     description:
-      "Estruturação técnica de soluções de Inteligência Artificial, pesquisa e avaliação de tecnologias de IA e LLMs, análise de oportunidades de automação industrial, consultoria técnica e contribuição para arquitetura de sistemas inteligentes.",
+      "Liderança técnica e desenvolvimento de soluções digitais para automação de processos, integração de sistemas e dashboards. Atuação na definição de escopo, organização das entregas e decisões de arquitetura.",
   },
   {
-    title: "DevOps Consultant — Telecom Fiber NET LTDA",
-    period: "Nov/2020 — Out/2026",
+    title: "Consultor em Tecnologia — Telecom Fiber NET",
+    period: "Ago/2020 — Out/2026",
     description:
-      "Desenvolvimento da plataforma digital com React, TypeScript e Vite; integração da Google Gemini API no Fiber.AI; autoatendimento, geração dinâmica de PDFs e monitoramento de rede. Experiência em infraestrutura de fibra óptica, BGP, CGNAT e BRAS, conectando software, automação e operação. O currículo registra indicação orgânica responsável por 90% das novas vendas.",
+      "Atuação em gestão e operação de provedor, desenvolvimento de ferramentas digitais, integração de serviços e automação de processos. Experiência prática em FTTH, GPON, BGP, CGNAT e BRAS.",
   },
   {
-    title: "Técnico Instalador — Fiber.net",
-    period: "Set/2015 — Out/2020",
+    title: "Técnico em Telecomunicações — Fiber.net",
+    period: "Nov/2015 — Ago/2020",
     description:
-      "Experiência técnica em telecomunicações e infraestrutura de fibra óptica.",
+      "Instalação, manutenção e suporte técnico em redes de fibra óptica e atendimento a clientes.",
   },
   {
-    title: "Bacharelado, Computer Software Engineering — Anhanguera Educacional",
+    title: "Engenharia de Software — Anhanguera",
     period: "Fev/2024 — Jun/2027 (cursando)",
-    description:
-      "Formação em Engenharia de Software em andamento.",
+    description: "Bacharelado em andamento, com foco em desenvolvimento e engenharia de software.",
   },
   {
-    title: "Bacharelado em Administração — Estácio",
+    title: "Administração — Estácio",
     period: "Jan/2021 — Out/2024",
-    description:
-      "Formação em Administração concluída em 2024.",
+    description: "Bacharelado concluído em 2024.",
   },
 ];
 
 export const projects: Project[] = [
   {
-    title: "Plataforma Digital Fiber-NET Telecom",
-    category: "Full Stack + AI Integration",
+    title: "Fiber NET Telecom",
+    category: "Full Stack · Telecom",
     year: "2025–2026",
-    summary: "Plataforma Full Stack com Fiber.AI e autoatendimento",
+    summary: "Plataforma digital para um provedor de internet",
     description:
-      "Plataforma digital desenvolvida ponta a ponta com React, TypeScript e Vite. Integra o Fiber.AI via Google Gemini API, funcionalidades de autoatendimento, segunda via de faturas, geração dinâmica de PDFs e consulta do status da rede em tempo real, com interfaces responsivas em Tailwind CSS.",
+      "Evolução da presença digital da Fiber NET, com apresentação de planos e serviços, canais de atendimento e funcionalidades de autoatendimento. O projeto também reúne integrações e recursos de IA aplicados ao contexto da operação.",
     image: "/images/fibernet.png",
-    imageAlt: "Tela do site Fiber NET Telecom",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Google Gemini API", "jsPDF"],
+    imageAlt: "Captura de tela da plataforma digital Fiber NET Telecom",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Google Gemini API"],
     live: "https://fibernettelecom.com/",
     github: "https://github.com/KaduSR/Fiber-NET-Telecom-Web",
     accent: "from-amber-500/20 via-orange-500/10 to-transparent",
-    ctaLabel: "Ver projeto",
+    ctaLabel: "Abrir site",
   },
   {
-    title: "Aparatus Barbershop",
-    category: "Projeto pessoal · Full Stack",
-    year: "2025",
-    summary: "Aplicação Full Stack para agendamentos e administração",
+    title: "Nexus Flow Tech",
+    category: "Site institucional · B2B",
+    year: "2026",
+    summary: "Site institucional para soluções de automação e integração",
     description:
-      "Aplicação Full Stack para gestão de agendamentos e operações, construída com Next.js, React e TypeScript. Utiliza Server Actions, Prisma ORM e PostgreSQL, autenticação e autorização com NextAuth.js, dashboard administrativo, rotinas de agendamento e integração de pagamentos via Stripe.",
+      "Site institucional que organiza a apresentação da empresa, suas soluções, mercados atendidos e metodologia de trabalho. A estrutura foi pensada para explicar serviços técnicos com clareza e facilitar o primeiro contato comercial.",
+    image: "/images/nexus-flow-tech.png",
+    imageAlt: "Captura de tela do site institucional Nexus Flow Tech",
+    tech: ["Desenvolvimento web", "UX/UI", "Conteúdo B2B", "Responsividade"],
+    live: "https://nexusflowtech.com.br/",
+    accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
+    ctaLabel: "Abrir site",
+  },
+  {
+    title: "MyFlix",
+    category: "Projeto pessoal · Frontend",
+    year: "2025",
+    summary: "Catálogo de filmes e séries com dados da API TMDB",
+    description:
+      "Interface inspirada em plataformas de streaming para explorar títulos populares, pesquisar filmes e séries e consultar informações de conteúdo. Projeto desenvolvido para praticar consumo de API e construção de interfaces responsivas.",
     image: "/images/myflix.webp",
-    imageAlt: "Imagem ilustrativa temporária para o projeto Aparatus Barbershop",
-    tech: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "NextAuth.js", "Stripe"],
+    imageAlt: "Captura de tela do catálogo de filmes e séries MyFlix",
+    tech: ["React", "TypeScript", "Vite", "TMDB API", "CSS"],
     accent: "from-violet-500/20 via-purple-500/10 to-transparent",
   },
   {
-    title: "Dashboard de Automação de CRM",
-    category: "Full Stack · Backend & IA",
-    year: "2026",
-    summary: "Dashboard para automação e gestão de leads",
+    title: "Gerenciador de Prompts",
+    category: "Ferramenta web · JavaScript",
+    year: "2025",
+    summary: "Organização de prompts reutilizáveis",
     description:
-      "Dashboard administrativo para gestão de leads, automação de fluxos de qualificação com integração de LLMs e integração direta com CRM via APIs REST, desenvolvido com Next.js, TypeScript e PostgreSQL.",
+      "Ferramenta para criar, salvar e organizar prompts, mantendo instruções reutilizáveis em um só lugar. O projeto demonstra manipulação de dados no navegador e construção de uma interface simples para apoiar fluxos de trabalho com IA.",
     image: "/images/prompts.png",
-    imageAlt: "Tela do Dashboard de Automação de CRM",
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "APIs REST", "IA"],
+    imageAlt: "Captura de tela do Gerenciador de Prompts",
+    tech: ["HTML5", "CSS3", "JavaScript"],
     accent: "from-cyan-500/20 via-sky-500/10 to-transparent",
-  },
-  {
-    title: "AI Integration Consultant",
-    category: "Consultoria · AI",
-    year: "2026",
-    summary: "Consultoria e implementação de soluções com IA",
-    description:
-      "Consultoria especializada na estruturação de fluxos de trabalho apoiados por IA, integração de LLMs e otimização de processos operacionais utilizando as tecnologias mais avançadas do mercado.",
-    image: "/images/nexus-flow-tech.png",
-    imageAlt: "Logotipo da Nexus Flow Tech",
-    tech: ["AI Engineering", "LLMs", "Consultoria", "Automação"],
-    accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
   },
 ];
 
@@ -356,33 +341,35 @@ export const ui = {
   },
   projectsSection: {
     eyebrow: "Projetos",
-    title: "Produtos, automações e experiências digitais",
-    description: "Projetos que conectam desenvolvimento Full Stack, APIs, fluxos apoiados por IA e decisões de UX orientadas a problemas reais.",
+    title: "Trabalhos selecionados",
+    description: "Uma seleção de sites e aplicações, com o contexto, a solução e as tecnologias utilizadas em cada projeto.",
     softwareProject: "Projeto de software",
-    code: "Código",
-    allProjects: "Ver todos os projetos no GitHub",
-    templates: "Explorar templates demonstrativos",
+    code: "Código-fonte",
+    allProjects: "Mais projetos no GitHub",
+    templates: "Ver conceitos demonstrativos",
     viewProject: "Ver projeto",
   },
+
   aboutSection: {
     eyebrow: "Sobre mim",
-    title: "Código, automação e UX conectados ao negócio.",
-    description: "Atuo na interseção entre AI Engineering, integração de LLMs, desenvolvimento Full Stack e operações de telecomunicações. Desenvolvo aplicações, APIs e automações orientadas a dados, conectando necessidades operacionais e de negócio a soluções digitais.",
+    title: "Desenvolvimento de software com visão de operação.",
+    description: "Uno desenvolvimento web, integração de sistemas e experiência prática em telecomunicações. Gosto de entender o processo antes de escolher a tecnologia — para entregar algo que resolva uma necessidade concreta e seja simples de manter.",
     education: "Formação",
     educationItems: ["Engenharia de Software • Anhanguera (2024–2027)", "Administração • Estácio (Concluído em 2024)"],
     experience: "Experiência",
     experienceItems: [
-      "AI Engineer | Software Engineering • Pion G Plus • Ago/2026 — Atualmente",
-      "AI Engineer | AI Integration • Nexus Flow Tech • Mai/2026 — Atualmente",
-      "DevOps Consultant • Telecom Fiber NET LTDA • Nov/2020 — Out/2026",
-      "Técnico Instalador • Fiber.net • Set/2015 — Out/2020",
+      "Desenvolvedor de Software • Pion G Plus • Ago/2026 — Atualmente",
+      "Tech Lead • Nexus Flow Tech • Mai/2026 — Atualmente",
+      "Consultor em Tecnologia • Telecom Fiber NET • Ago/2020 — Out/2026",
+      "Técnico em Telecomunicações • Fiber.net • Nov/2015 — Ago/2020",
     ],
-    hardSkills: "Hard Skills",
-    hardSkillsDescription: "Competências técnicas demonstradas na experiência em software, telecom, automação e produto.",
-    softSkills: "Soft Skills",
+    hardSkills: "Tecnologias e ferramentas",
+    hardSkillsDescription: "Ferramentas usadas em projetos de desenvolvimento, integração e operação.",
+    softSkills: "Competências de trabalho",
     journey: "Trajetória",
-    portraitAlt: "Retrato profissional de Kadu Ribeiro usando terno",
+    portraitAlt: "Retrato profissional de Kadu Ribeiro",
   },
+
   certificationsSection: {
     eyebrow: "Formação contínua",
     title: "Formação e certificações",
@@ -412,168 +399,124 @@ export const ui = {
   },
   services: {
     eyebrow: "Serviços",
-    title: "Agentes de IA para o seu negócio operar mais leve.",
+    title: "Desenvolvimento web e integrações que simplificam a operação.",
     description:
-      "Crio assistentes de WhatsApp, automações de follow-up e integrações com CRM que respondem, qualificam e mantêm o contato — sem tirar a atenção da operação.",
-    ctaWhatsapp: "Solicitar diagnóstico",
+      "Sites, sistemas internos e integrações para organizar informações, reduzir tarefas manuais e melhorar a experiência de quem usa o produto. IA entra quando existe um caso de uso claro.",
+    ctaWhatsapp: "Conversar sobre um projeto",
     ctaProjects: "Ver projetos",
     services: [
       {
-        title: "Atendimento no WhatsApp",
-        description:
-          "Um agente que responde dúvidas, orienta o próximo passo e passa para uma pessoa quando o caso exige.",
-        points: ["Respostas rápidas", "Qualificação de lead", "Handoff claro"],
+        title: "Sites e landing pages",
+        description: "Páginas institucionais e comerciais com estrutura clara, navegação responsiva e chamadas para ação.",
+        points: ["Layout responsivo", "Formulários e canais de contato", "Estrutura básica de SEO"],
       },
       {
-        title: "Follow-up e CRM",
-        description:
-          "Automação de lembretes, sequências e atualização do CRM para que nenhum contato escorregue.",
-        points: ["Follow-up programado", "Integração por API", "Relatórios simples"],
+        title: "Dashboards e sistemas internos",
+        description: "Painéis administrativos para organizar cadastros, acompanhar processos e visualizar informações importantes.",
+        points: ["Telas de gestão", "Filtros e indicadores", "Integração com banco de dados"],
       },
       {
-        title: "Integração de IA",
-        description:
-          "Conexão de LLM, RAG e APIs com o seu sistema, com foco em usar a IA onde ela realmente resolve.",
-        points: ["Integração customizada", "Dados e permissões", "Testes antes de publicar"],
+        title: "APIs e integração de sistemas",
+        description: "Conexão entre aplicações e serviços externos para evitar retrabalho e manter os dados sincronizados.",
+        points: ["APIs REST", "Integração de serviços", "Validação e tratamento de erros"],
       },
       {
-        title: "Página de captação",
-        description:
-          "Uma landing page ou site para receber contato e transformar visita em conversa.",
-        points: ["Estrutura de oferta", "Formulário e WhatsApp", "Rápida e responsiva"],
+        title: "Automação e IA aplicada",
+        description: "Automações e recursos com IA para tarefas específicas, com regras claras e validação antes da publicação.",
+        points: ["Integração com modelos de IA", "Automação de etapas repetitivas", "Revisão humana quando necessário"],
       },
     ],
     howItWorks: {
-      eyebrow: "Como funciona",
-      title: "Do diagnóstico à operação.",
-      description:
-        "Um caminho curto, com entregas claras e sem prometer o que não vai entregar.",
+      eyebrow: "Processo",
+      title: "Do requisito à entrega.",
+      description: "Um processo simples, com escopo alinhado e entregas que podem ser validadas em cada etapa.",
       steps: [
-        {
-          title: "Diagnóstico",
-          description:
-            "Você conta o processo; eu identifico onde a IA faz diferença e o que não vale automatizar.",
-        },
-        {
-          title: "Proposta",
-          description: "Escopo, prazo e entregas claros, sem surpresa.",
-        },
-        {
-          title: "Protótipo",
-          description:
-            "Testamos o fluxo com dados reais ou de demonstração antes de ir para produção.",
-        },
-        {
-          title: "Publicação",
-          description:
-            "Implemento, conecto e acompanho os primeiros resultados; ajusto o que não estiver funcionando.",
-        },
+        { title: "Entendimento", description: "Mapeamos o problema, quem usa a solução e o resultado esperado." },
+        { title: "Escopo", description: "Definimos funcionalidades, prioridades, prazo e critérios de aceite." },
+        { title: "Desenvolvimento", description: "Construo a solução em etapas e compartilho versões para validação." },
+        { title: "Entrega", description: "Publicação, orientações de uso e documentação do que foi desenvolvido." },
       ],
     },
     forWho: {
-      eyebrow: "Para quem",
-      title: "Negócios que perdem tempo com o que pode ser automatizado.",
-      description:
-        "Se você já atende clientes, vende ou processa informações, provavelmente há um ponto para começar.",
+      eyebrow: "Onde posso ajudar",
+      title: "Projetos que precisam sair do papel e funcionar no dia a dia.",
+      description: "Atendo demandas pontuais e evoluções de sistemas existentes, sempre com escopo definido.",
       items: [
-        {
-          title: "Clínicas e consultorias",
-          description: "Agendamento, dúvidas e follow-up de pacientes e clientes.",
-        },
-        {
-          title: "Comércios e prestadores",
-          description: "Orçamentos, prazos e manutenção do relacionamento.",
-        },
-        {
-          title: "Times de vendas",
-          description: "Qualificação, follow-up e organização do funil.",
-        },
-        {
-          title: "Processos repetitivos",
-          description:
-            "Tarefas que consomem tempo e podem ser organizadas por automação.",
-        },
+        { title: "Pequenas empresas", description: "Sites, formulários, catálogos e presença digital." },
+        { title: "Equipes administrativas", description: "Dashboards, cadastros e fluxos internos." },
+        { title: "Times de tecnologia", description: "APIs, correções, integrações e melhorias de frontend." },
+        { title: "Operações e telecom", description: "Ferramentas de apoio, indicadores e automações de rotina." },
       ],
     },
     proof: {
-      eyebrow: "Prova",
-      title: "Projetos com problema real.",
-      description:
-        "Desenvolvimentos que conectam IA, automação e operações reais — não apenas protótipos de demonstração.",
-      link: "Ver o portfólio completo",
-      note: "Cada projeto teve um objetivo operacional: resolver um problema específico.",
+      eyebrow: "Projetos",
+      title: "Veja exemplos do trabalho.",
+      description: "Uma seleção de aplicações e sites com objetivos e contextos diferentes.",
+      link: "Ver portfólio completo",
+      note: "Os detalhes e o escopo de cada projeto estão descritos nos respectivos cases.",
     },
     plans: {
-      eyebrow: "Planos",
-      title: "Comece pelo caminho mais curto.",
-      description:
-        "Todos os planos começam com um diagnóstico. O escopo é definido depois que entendemos o processo.",
+      eyebrow: "Como contratar",
+      title: "Comece pelo escopo que precisa.",
+      description: "O orçamento é definido conforme funcionalidades, integrações, conteúdo e prazo.",
       items: [
         {
-          name: "Diagnóstico",
-          description:
-            "Uma conversa e um mapa do processo. Você sai com prioridades e uma proposta.",
-          points: ["Levantamento do processo", "Prioridades", "Proposta de escopo"],
-          cta: "Solicitar diagnóstico",
+          name: "Landing page",
+          description: "Uma página objetiva para apresentar um serviço, produto ou negócio.",
+          points: ["Estrutura e conteúdo", "Layout responsivo", "Formulário ou canal de contato"],
+          cta: "Solicitar landing page",
         },
         {
-          name: "Atendimento",
-          description:
-            "Um agente de WhatsApp para dúvidas, qualificação e agendamento.",
-          points: ["Fluxo definido", "Respostas com seu conteúdo", "Handoff para humano"],
-          cta: "Quero atendimento automatizado",
+          name: "Sistema web",
+          description: "Uma aplicação para organizar processos e informações da equipe.",
+          points: ["Levantamento de requisitos", "Interface e regras de negócio", "Integração com dados"],
+          cta: "Conversar sobre um sistema",
         },
         {
-          name: "Automação completa",
-          description: "Follow-up, CRM e integrações em um fluxo conectado.",
-          points: ["Processo mapeado", "Integrações", "Acompanhamento inicial"],
-          cta: "Quero uma automação",
+          name: "API ou integração",
+          description: "Uma conexão entre sistemas ou uma melhoria em uma API existente.",
+          points: ["Mapeamento de endpoints", "Validação e tratamento de erros", "Testes e documentação"],
+          cta: "Solicitar integração",
         },
       ],
-      note: "Sem cobrança por simulação. O diagnóstico é o primeiro passo.",
+      note: "Prazo e investimento são apresentados depois do entendimento do escopo.",
     },
     faq: {
       eyebrow: "Dúvidas",
-      title: "Perguntas comuns.",
-      description:
-        "Se ficar algo além destas respostas, me conte; ajustamos a proposta.",
+      title: "Antes de começar.",
+      description: "Algumas respostas para alinhar expectativas desde o primeiro contato.",
       items: [
         {
-          question: "Preciso ter um software novo?",
-          answer:
-            "Não. A maioria dos casos se encaixa no que você já usa — WhatsApp, CRM, planilhas e APIs. Quando faltar uma integração, ela é definida na proposta.",
+          question: "Você trabalha com projetos já existentes?",
+          answer: "Sim. Posso corrigir problemas, melhorar interfaces, integrar serviços e evoluir aplicações existentes, desde que consiga avaliar o código e o ambiente.",
         },
         {
-          question: "Como funciona o atendimento pelo WhatsApp?",
-          answer:
-            "O agente responde dentro do seu número, usa seu conteúdo e diretrizes. Casos sensíveis vão para uma pessoa, com uma transferência clara.",
+          question: "Você desenvolve frontend e backend?",
+          answer: "Trabalho com interfaces web, APIs e integração com bancos de dados. O escopo define quais partes entram na entrega.",
         },
         {
-          question: "Quanto tempo leva?",
-          answer:
-            "O diagnóstico é rápido. O prazo da execução depende do escopo; a proposta traz prazo e entregas.",
+          question: "Todo projeto usa inteligência artificial?",
+          answer: "Não. IA é uma opção quando resolve uma necessidade concreta. Para muitos projetos, uma boa interface, API ou automação tradicional é suficiente.",
         },
         {
-          question: "Você substitui minha equipe?",
-          answer:
-            "Não. A automação reduz trabalho repetitivo e mantém a pessoa no que realmente importa.",
+          question: "Como é definido o orçamento?",
+          answer: "Depois de entender funcionalidades, integrações, conteúdo, prazo e critérios de aceite. Assim a proposta fica alinhada ao trabalho real.",
         },
         {
-          question: "Meus dados ficam seguros?",
-          answer:
-            "Definimos a base, as permissões e o que será processado antes de conectar. A ideia é usar o mínimo necessário para a tarefa.",
+          question: "Você entrega documentação?",
+          answer: "Sim, a documentação e as orientações são definidas conforme o tipo e o tamanho do projeto.",
         },
       ],
     },
     cta: {
       eyebrow: "Próximo passo",
-      title: "Comece com um diagnóstico.",
-      description:
-        "Conte o processo e o que mais consome tempo. Você volta com o que faz sentido e o que não.",
-      button: "Falar no WhatsApp",
+      title: "Conte o que você precisa desenvolver.",
+      description: "Envie um resumo do projeto. Retorno com perguntas objetivas e uma proposta de escopo.",
+      button: "Falar pelo WhatsApp",
       secondary: "Enviar e-mail",
     },
   },
+
   footer: {
     copyright: "© 2026 Kadu Ribeiro. Todos os direitos reservados.",
     privacy: "Política de Privacidade",
