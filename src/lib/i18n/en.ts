@@ -2,10 +2,10 @@ import type { Project } from "@/lib/content";
 
 export const siteContent = {
   name: "Kadu Ribeiro",
-  role: "AI Engineer | AI Integration | LLM Applications | RAG | Intelligent Systems",
-  headline: "AI Engineering, LLM Integration and Full Stack development for real business problems.",
+  role: "Full Stack Developer • Web, APIs & Integrations",
+  headline: "Web development and integrations that solve business problems.",
   description:
-    "AI Engineer with a background in Software Engineering and experience in Full Stack applications, API integration, databases, and automation. I operate at the intersection of artificial intelligence, software development, and telecommunications operations. I developed Fiber.AI with Google Gemini API, self-service features, dynamic PDF generation, and network status lookup. I work with JavaScript, TypeScript, React, Next.js, Node.js, REST APIs, PostgreSQL, MongoDB, Docker, Git, and CI/CD. I also apply experience in telecommunications, CRM, and operational processes to transform business needs into digital solutions.",
+    "I build web applications, internal dashboards and system integrations. I work with React, Next.js, TypeScript, Node.js and REST APIs. My background in telecommunications and operations helps me turn real processes into clear requirements and practical software. I also apply generative AI when there is a concrete use case, as in Fiber.AI.",
   location: "Brazil",
   email: "kaduribeiro@kadudev.com",
 };
@@ -20,39 +20,24 @@ export const navLinks = [
 ];
 
 export const highlights = [
-  {
-    value: "10+",
-    label: "years in telecom and ops",
-  },
-  {
-    value: "Full Stack",
-    label: "web and integrations",
-  },
-  {
-    value: "AI + APIs",
-    label: "system integration",
-  },
+  { value: "10+", label: "years in telecom and operations" },
+  { value: "React · Next.js", label: "web applications" },
+  { value: "APIs · Automation", label: "system integration" },
 ];
 
 export const hardSkills = [
-  { name: "React", category: "Frontend", description: "Componentized interfaces and interactive experiences" },
-  { name: "Next.js", category: "Frontend", description: "App Router, rendering and static export" },
-  { name: "TypeScript", category: "Frontend", description: "Typed, predictable and scalable applications" },
-  { name: "Tailwind CSS", category: "Frontend", description: "Responsive interfaces and consistent visual systems" },
-  { name: "Node.js", category: "Backend", description: "APIs, automations and service integration" },
-  { name: "PostgreSQL", category: "Data", description: "Relational modeling and data persistence" },
-  { name: "Prisma ORM", category: "Data", description: "Typed database access and entity modeling" },
-  { name: "Google Gemini API", category: "AI", description: "Generative AI integration in web applications" },
-  { name: "jsPDF", category: "Integrations", description: "Dynamic PDF document generation" },
-  { name: "REST APIs", category: "Backend", description: "Consumption and integration between platforms" },
-  { name: "MongoDB", category: "Data", description: "Non-relational database" },
-  { name: "Automation", category: "Backend", description: "Process optimization and operational workflows" },
-  { name: "Git and GitHub", category: "Engineering", description: "Versioning and collaboration in development" },
-  { name: "GitHub Actions", category: "Engineering", description: "Continuous integration, delivery, and publishing" },
-  { name: "Docker", category: "Engineering", description: "Reproducible environments and containerization" },
-  { name: "Figma and UX/UI", category: "Product", description: "Research, prototyping and user-centered design" },
-  { name: "Design Systems", category: "Product", description: "Components, visual patterns and product consistency" },
-  { name: "Telecom and networks", category: "Domain", description: "Operations, technical support and fiber optics" },
+  { name: "React", category: "Frontend", description: "Interfaces and reusable components" },
+  { name: "Next.js", category: "Frontend", description: "Web applications and routing" },
+  { name: "TypeScript", category: "Frontend", description: "Typed and maintainable code" },
+  { name: "JavaScript", category: "Frontend", description: "Application logic and interactions" },
+  { name: "Tailwind CSS", category: "Frontend", description: "Responsive layouts and visual consistency" },
+  { name: "Node.js", category: "Backend", description: "Services, APIs and automations" },
+  { name: "REST APIs", category: "Integrations", description: "Communication between systems" },
+  { name: "PostgreSQL", category: "Data", description: "Relational modeling and queries" },
+  { name: "Firebase", category: "Data", description: "Managed services and integration" },
+  { name: "Docker", category: "Engineering", description: "Application environments and deployment" },
+  { name: "Google Gemini API", category: "Applied AI", description: "AI integration for specific features" },
+  { name: "Git and GitHub", category: "Engineering", description: "Version control and collaboration" },
 ];
 
 export const softSkills = [
@@ -84,94 +69,94 @@ export const softSkills = [
 
 export const journey = [
   {
-    title: "AI Engineer | Software Engineering — Pion G Plus",
+    title: "Software Developer — Pion G Plus",
     period: "Aug/2026 — Present",
     description:
-      "Development and evolution of the ERP system, Full Stack applications with JavaScript, TypeScript, React.js and Node.js, REST APIs and persistence with PostgreSQL. Work with software testing, code reviews, requirements analysis, refactoring, Git and Docker.",
+      "Development and maintenance of internal applications, management modules and integrations. Work with JavaScript, TypeScript, React, Node.js, REST APIs and PostgreSQL, as well as requirements analysis, testing, code review and Docker.",
   },
   {
-    title: "AI Engineer | AI Integration — Nexus Flow Tech",
+    title: "Tech Lead — Nexus Flow Tech",
     period: "May/2026 — Present",
     description:
-      "Technical structuring of Artificial Intelligence solutions, research and evaluation of AI and LLM technologies, analysis of industrial automation opportunities, technical consulting, and contribution to intelligent system architecture.",
+      "Technical leadership and development of digital solutions for process automation, system integration and dashboards. Involved in scope definition, delivery planning and architecture decisions.",
   },
   {
-    title: "DevOps Consultant — Telecom Fiber NET LTDA",
-    period: "Nov/2020 — Oct/2026",
+    title: "Technology Consultant — Telecom Fiber NET",
+    period: "Aug/2020 — Oct/2026",
     description:
-      "Development of the digital platform with React, TypeScript and Vite; integration of Google Gemini API in Fiber.AI; self-service, dynamic PDF generation and network monitoring. Experience in fiber optic infrastructure, BGP, CGNAT and BRAS, connecting software, automation and operations. The resume registers organic referral responsible for 90% of new sales.",
+      "Work across ISP operations and management, digital tools, service integrations and process automation. Practical experience with FTTH, GPON, BGP, CGNAT and BRAS.",
   },
   {
-    title: "Installer Technician — Fiber.net",
-    period: "Sep/2015 — Oct/2020",
+    title: "Telecommunications Technician — Fiber.net",
+    period: "Nov/2015 — Aug/2020",
     description:
-      "Technical experience in telecommunications and fiber optic infrastructure.",
+      "Installation, maintenance and technical support for fiber-optic networks and customer service.",
   },
   {
-    title: "Bachelor's, Computer Software Engineering — Anhanguera Educacional",
+    title: "Software Engineering — Anhanguera",
     period: "Feb/2024 — Jun/2027 (in progress)",
-    description:
-      "Software Engineering degree in progress.",
+    description: "Bachelor's degree in progress, focused on software development and engineering.",
   },
   {
-    title: "Bachelor's in Administration — Estácio",
+    title: "Business Administration — Estácio",
     period: "Jan/2021 — Oct/2024",
-    description:
-      "Administration degree completed in 2024.",
+    description: "Bachelor's degree completed in 2024.",
   },
 ];
 
 export const projects: Project[] = [
   {
-    title: "Digital Platform Fiber-NET Telecom",
-    category: "Full Stack + AI Integration",
+    title: "Fiber NET Telecom",
+    category: "Full Stack · Telecommunications",
     year: "2025–2026",
-    summary: "Full Stack platform with Fiber.AI and self-service",
+    summary: "Digital platform for an internet service provider",
     description:
-      "Digital platform developed end-to-end with React, TypeScript and Vite. Integrates Fiber.AI via Google Gemini API, self-service features, invoice second copy, dynamic PDF generation and real-time network status lookup, with responsive interfaces in Tailwind CSS.",
+      "Development of Fiber NET's digital presence, including plans and services, customer support channels and self-service features. The project also includes integrations and AI features applied to the company's operations.",
     image: "/images/fibernet.png",
-    imageAlt: "Fiber NET Telecom website screen",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Google Gemini API", "jsPDF"],
+    imageAlt: "Screenshot of the Fiber NET Telecom digital platform",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Google Gemini API"],
     live: "https://fibernettelecom.com/",
     github: "https://github.com/KaduSR/Fiber-NET-Telecom-Web",
     accent: "from-amber-500/20 via-orange-500/10 to-transparent",
-    ctaLabel: "View project",
+    ctaLabel: "Open website",
   },
   {
-    title: "Aparatus Barbershop",
-    category: "Personal Project · Full Stack",
-    year: "2025",
-    summary: "Full Stack application for appointments and administration",
+    title: "Nexus Flow Tech",
+    category: "Institutional website · B2B",
+    year: "2026",
+    summary: "Institutional website for automation and integration services",
     description:
-      "Full Stack application for appointment management and operations, built with Next.js, React and TypeScript. Uses Server Actions, Prisma ORM and PostgreSQL, authentication and authorization with NextAuth.js, administrative dashboard, scheduling routines and payment integration via Stripe.",
+      "An institutional website that presents the company, its solutions, target industries and working method. The structure explains technical services clearly and makes it easier for potential clients to get in touch.",
+    image: "/images/nexus-flow-tech.png",
+    imageAlt: "Screenshot of the Nexus Flow Tech institutional website",
+    tech: ["Web development", "UX/UI", "B2B content", "Responsive design"],
+    live: "https://nexusflowtech.com.br/",
+    accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
+    ctaLabel: "Open website",
+  },
+  {
+    title: "MyFlix",
+    category: "Personal project · Frontend",
+    year: "2025",
+    summary: "Movie and series catalog using the TMDB API",
+    description:
+      "A streaming-inspired interface to explore popular titles, search for movies and series, and review content information. Built to practice API consumption and responsive interface development.",
     image: "/images/myflix.webp",
-    imageAlt: "Temporary illustrative image for the Aparatus Barbershop project",
-    tech: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "NextAuth.js", "Stripe"],
+    imageAlt: "Screenshot of the MyFlix movie and series catalog",
+    tech: ["React", "TypeScript", "Vite", "TMDB API", "CSS"],
     accent: "from-violet-500/20 via-purple-500/10 to-transparent",
   },
   {
-    title: "CRM Automation Dashboard",
-    category: "Full Stack · Backend & AI",
-    year: "2026",
-    summary: "Dashboard for lead management and automation",
+    title: "Prompt Manager",
+    category: "Web tool · JavaScript",
+    year: "2025",
+    summary: "Reusable prompt organization",
     description:
-      "Administrative dashboard for lead management, qualification flow automation with LLM integration, and direct CRM integration via REST APIs, developed with Next.js, TypeScript, and PostgreSQL.",
+      "A small tool to create, save and organize prompts in one place. The project demonstrates browser-side data handling and a straightforward interface for AI-assisted workflows.",
     image: "/images/prompts.png",
-    imageAlt: "CRM Automation Dashboard screen",
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "REST APIs", "AI"],
+    imageAlt: "Screenshot of the Prompt Manager",
+    tech: ["HTML5", "CSS3", "JavaScript"],
     accent: "from-cyan-500/20 via-sky-500/10 to-transparent",
-  },
-  {
-    title: "AI Integration Consultant",
-    category: "Consultancy · AI",
-    year: "2026",
-    summary: "Consulting and implementation of AI solutions",
-    description:
-      "Specialized consulting in structuring AI-powered workflows, integrating LLMs, and optimizing operational processes using the most advanced technologies in the market.",
-    image: "/images/nexus-flow-tech.png",
-    imageAlt: "Nexus Flow Tech Logo",
-    tech: ["AI Engineering", "LLMs", "Consulting", "Automation"],
-    accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
   },
 ];
 
@@ -356,33 +341,35 @@ export const ui = {
   },
   projectsSection: {
     eyebrow: "Projects",
-    title: "Products, automations and digital experiences",
-    description: "Projects connecting Full Stack development, APIs, AI-powered workflows and UX decisions grounded in real-world problems.",
+    title: "Selected work",
+    description: "A selection of websites and applications, with the context, solution and technologies used in each project.",
     softwareProject: "Software project",
-    code: "Code",
-    allProjects: "View all projects on GitHub",
-    templates: "Explore demo templates",
+    code: "Source code",
+    allProjects: "More projects on GitHub",
+    templates: "Browse demo concepts",
     viewProject: "View project",
   },
+
   aboutSection: {
-    eyebrow: "About me",
-    title: "Code, automation and UX connected to business.",
-    description: "I work at the intersection of AI Engineering, LLM integration, Full Stack development and telecommunications operations. I build data-driven applications, APIs and automations that connect operational and business needs to digital solutions.",
+    eyebrow: "About",
+    title: "Software development with an operational perspective.",
+    description: "I combine web development, system integration and hands-on telecommunications experience. I prefer to understand the process before choosing the technology — so the result solves a real need and remains straightforward to maintain.",
     education: "Education",
     educationItems: ["Software Engineering • Anhanguera (2024–2027)", "Business Administration • Estácio (Completed in 2024)"],
     experience: "Experience",
     experienceItems: [
-      "AI Engineer | Software Engineering • Pion G Plus • Aug/2026 — Present",
-      "AI Engineer | AI Integration • Nexus Flow Tech • May/2026 — Present",
-      "DevOps Consultant • Telecom Fiber NET LTDA • Nov/2020 — Oct/2026",
-      "Installer Technician • Fiber.net • Sep/2015 — Oct/2020",
+      "Software Developer • Pion G Plus • Aug/2026 — Present",
+      "Tech Lead • Nexus Flow Tech • May/2026 — Present",
+      "Technology Consultant • Telecom Fiber NET • Aug/2020 — Oct/2026",
+      "Telecommunications Technician • Fiber.net • Nov/2015 — Aug/2020",
     ],
-    hardSkills: "Hard Skills",
-    hardSkillsDescription: "Technical capabilities demonstrated through software, telecom, automation and product experience.",
-    softSkills: "Soft Skills",
-    journey: "Journey",
-    portraitAlt: "Professional portrait of Kadu Ribeiro wearing a suit",
+    hardSkills: "Technologies and tools",
+    hardSkillsDescription: "Tools used across software development, integration and operations projects.",
+    softSkills: "Working skills",
+    journey: "Career",
+    portraitAlt: "Professional portrait of Kadu Ribeiro",
   },
+
   certificationsSection: {
     eyebrow: "Continuous learning",
     title: "Education and certifications",
@@ -412,168 +399,124 @@ export const ui = {
   },
   services: {
     eyebrow: "Services",
-    title: "AI agents that make your business run lighter.",
+    title: "Web development and integrations that simplify daily operations.",
     description:
-      "I build WhatsApp assistants, follow-up automations and CRM integrations that respond, qualify and keep the conversation — without pulling attention away from operations.",
-    ctaWhatsapp: "Request a diagnostic",
+      "Websites, internal systems and integrations that organize information, reduce manual work and improve the user experience. AI is an option when there is a clear use case.",
+    ctaWhatsapp: "Discuss a project",
     ctaProjects: "View projects",
     services: [
       {
-        title: "WhatsApp support",
-        description:
-          "An agent that answers questions, guides the next step and hands off to a person when the case requires it.",
-        points: ["Fast replies", "Lead qualification", "Clear handoff"],
+        title: "Websites and landing pages",
+        description: "Institutional and commercial pages with clear structure, responsive navigation and direct calls to action.",
+        points: ["Responsive layout", "Forms and contact channels", "Basic SEO structure"],
       },
       {
-        title: "Follow-up and CRM",
-        description:
-          "Automated reminders, sequences and CRM updates so no contact slips through the cracks.",
-        points: ["Scheduled follow-up", "API integration", "Simple reports"],
+        title: "Dashboards and internal systems",
+        description: "Administrative tools to organize records, track processes and make important information easier to understand.",
+        points: ["Management screens", "Filters and indicators", "Database integration"],
       },
       {
-        title: "AI integration",
-        description:
-          "Connect LLMs, RAG and APIs with your system, focusing on where AI genuinely solves the problem.",
-        points: ["Custom integration", "Data and permissions", "Testing before launch"],
+        title: "APIs and system integration",
+        description: "Connections between applications and external services to reduce repetitive work and keep data in sync.",
+        points: ["REST APIs", "Service integrations", "Validation and error handling"],
       },
       {
-        title: "Capture page",
-        description:
-          "A landing page or website to receive inquiries and turn a visit into a conversation.",
-        points: ["Offer structure", "Forms and WhatsApp", "Fast and responsive"],
+        title: "Automation and applied AI",
+        description: "Automations and AI features for specific tasks, with clear rules and validation before release.",
+        points: ["AI model integration", "Repetitive task automation", "Human review when needed"],
       },
     ],
     howItWorks: {
-      eyebrow: "How it works",
-      title: "From diagnosis to operation.",
-      description:
-        "A short path with clear deliverables and no promises beyond what will be delivered.",
+      eyebrow: "Process",
+      title: "From requirements to delivery.",
+      description: "A straightforward process with an agreed scope and deliverables that can be reviewed at each stage.",
       steps: [
-        {
-          title: "Diagnosis",
-          description:
-            "You describe the process; I identify where AI makes a difference and what is not worth automating.",
-        },
-        {
-          title: "Proposal",
-          description: "Scope, timeline and deliverables, clearly defined.",
-        },
-        {
-          title: "Prototype",
-          description:
-            "We test the flow with real or demo data before going to production.",
-        },
-        {
-          title: "Launch",
-          description:
-            "I implement, connect and monitor the first results; I adjust what is not working.",
-        },
+        { title: "Discovery", description: "We map the problem, the people who will use the solution and the expected outcome." },
+        { title: "Scope", description: "We define features, priorities, timeline and acceptance criteria." },
+        { title: "Development", description: "I build the solution in stages and share versions for review." },
+        { title: "Delivery", description: "Deployment, usage guidance and documentation for the completed work." },
       ],
     },
     forWho: {
-      eyebrow: "Who it is for",
-      title: "Businesses losing time on work that can be automated.",
-      description:
-        "If you already serve clients, sell or process information, there is probably a place to start.",
+      eyebrow: "Where I can help",
+      title: "Projects that need to move from idea to everyday use.",
+      description: "I work on focused tasks and improvements to existing systems, with a clear scope.",
       items: [
-        {
-          title: "Clinics and consultancies",
-          description: "Scheduling, questions and follow-up with patients and clients.",
-        },
-        {
-          title: "Shops and freelancers",
-          description: "Quotes, deadlines and relationship maintenance.",
-        },
-        {
-          title: "Sales teams",
-          description: "Qualification, follow-up and funnel organization.",
-        },
-        {
-          title: "Repetitive processes",
-          description:
-            "Tasks that consume time and can be organized through automation.",
-        },
+        { title: "Small businesses", description: "Websites, forms, catalogs and online presence." },
+        { title: "Operations teams", description: "Dashboards, records and internal workflows." },
+        { title: "Technology teams", description: "APIs, bug fixes, integrations and frontend improvements." },
+        { title: "Telecom and operations", description: "Support tools, indicators and routine automation." },
       ],
     },
     proof: {
-      eyebrow: "Proof",
-      title: "Projects with a real problem.",
-      description:
-        "Builds that connect AI, automation and real operations — not just demo prototypes.",
+      eyebrow: "Projects",
+      title: "See examples of my work.",
+      description: "A selection of websites and applications built for different needs and contexts.",
       link: "View the full portfolio",
-      note: "Every project had an operational goal: solving a specific problem.",
+      note: "Each project page describes its context and scope.",
     },
     plans: {
-      eyebrow: "Plans",
-      title: "Start with the shortest path.",
-      description:
-        "All plans start with a diagnosis. The scope is defined after we understand the process.",
+      eyebrow: "Engagement",
+      title: "Start with the scope you need.",
+      description: "The quote depends on features, integrations, content and timeline.",
       items: [
         {
-          name: "Diagnosis",
-          description:
-            "A conversation and a process map. You leave with priorities and a proposal.",
-          points: ["Process discovery", "Priorities", "Scope proposal"],
-          cta: "Request a diagnostic",
+          name: "Landing page",
+          description: "A focused page to present a service, product or business.",
+          points: ["Structure and content", "Responsive layout", "Form or contact channel"],
+          cta: "Request a landing page",
         },
         {
-          name: "Support",
-          description:
-            "A WhatsApp agent for questions, qualification and scheduling.",
-          points: ["Defined flow", "Answers with your content", "Human handoff"],
-          cta: "I want automated support",
+          name: "Web application",
+          description: "An application to organize team processes and information.",
+          points: ["Requirements discovery", "Interface and business rules", "Data integration"],
+          cta: "Discuss an application",
         },
         {
-          name: "Complete automation",
-          description: "Follow-up, CRM and integrations in one connected flow.",
-          points: ["Mapped process", "Integrations", "Initial support"],
-          cta: "I want an automation",
+          name: "API or integration",
+          description: "A connection between systems or an improvement to an existing API.",
+          points: ["Endpoint mapping", "Validation and error handling", "Tests and documentation"],
+          cta: "Request an integration",
         },
       ],
-      note: "No charge for simulation. The diagnosis is the first step.",
+      note: "Timeline and budget are provided after the scope is understood.",
     },
     faq: {
       eyebrow: "Questions",
-      title: "Common questions.",
-      description:
-        "If something is not covered here, tell me; we will adjust the proposal.",
+      title: "Before we start.",
+      description: "A few answers to align expectations from the first conversation.",
       items: [
         {
-          question: "Do I need new software?",
-          answer:
-            "No. Most cases fit what you already use — WhatsApp, CRM, spreadsheets and APIs. When an integration is missing, it is defined in the proposal.",
+          question: "Can you work on an existing project?",
+          answer: "Yes. I can fix issues, improve interfaces, integrate services and extend existing applications, provided I can review the code and environment.",
         },
         {
-          question: "How does WhatsApp support work?",
-          answer:
-            "The agent replies within your number, using your content and guidelines. Sensitive cases go to a person, with a clear transfer.",
+          question: "Do you work on both frontend and backend?",
+          answer: "I work with web interfaces, APIs and database integrations. The scope defines which parts are included.",
         },
         {
-          question: "How long does it take?",
-          answer:
-            "The diagnosis is quick. Delivery time depends on scope; the proposal includes timeline and deliverables.",
+          question: "Does every project use AI?",
+          answer: "No. AI is an option when it solves a concrete need. For many projects, a good interface, API or traditional automation is enough.",
         },
         {
-          question: "Do you replace my team?",
-          answer:
-            "No. Automation reduces repetitive work and keeps people focused on what really matters.",
+          question: "How is the quote calculated?",
+          answer: "After reviewing features, integrations, content, timeline and acceptance criteria. This keeps the proposal aligned with the actual work.",
         },
         {
-          question: "Are my data safe?",
-          answer:
-            "We define the source, permissions and what will be processed before connecting. The goal is to use the minimum necessary for the task.",
+          question: "Do you provide documentation?",
+          answer: "Yes. Documentation and handover guidance are defined according to the project type and size.",
         },
       ],
     },
     cta: {
       eyebrow: "Next step",
-      title: "Start with a diagnostic.",
-      description:
-        "Tell me the process and what consumes the most time. You will come back with what makes sense and what does not.",
+      title: "Tell me what you need to build.",
+      description: "Send a short project summary. I will reply with focused questions and a scope proposal.",
       button: "Chat on WhatsApp",
       secondary: "Send email",
     },
   },
+
   footer: {
     copyright: "© 2026 Kadu Ribeiro. All rights reserved.",
     privacy: "Privacy Policy",
