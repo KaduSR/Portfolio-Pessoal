@@ -23,7 +23,7 @@ export function ContactForm() {
       const message = String(data.get("message") ?? "");
       const subject = encodeURIComponent(`${ui.form.subject} — ${name}`);
       const body = encodeURIComponent(`${ui.form.name}: ${name}\n${ui.form.email}: ${email}\n\n${message}`);
-      window.location.href = `mailto:contato@kadudev.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:kaduribeiro@kadudev.com?subject=${subject}&body=${body}`;
       return;
     }
 
@@ -98,10 +98,10 @@ export function ContactForm() {
         {status === "sending" ? ui.form.sending : ui.form.submit}
       </button>
       {status === "success" ? (
-        <p className="text-sm text-emerald-700 dark:text-emerald-300">{ui.form.success}</p>
+        <p role="status" aria-live="polite" className="text-sm text-emerald-700 dark:text-emerald-300">{ui.form.success}</p>
       ) : null}
       {status === "error" ? (
-        <p className="text-sm text-rose-700 dark:text-rose-300">{ui.form.error}</p>
+        <p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{ui.form.error}</p>
       ) : null}
     </form>
   );

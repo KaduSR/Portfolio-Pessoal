@@ -6,8 +6,8 @@ import { LanguageProvider } from "@/lib/i18n/context";
 import "./globals.css";
 
 const baseMetadata = {
-  title: "Kadu Ribeiro | AI Engineer, AI Integration e Full Stack",
-  description: "Portfólio de Kadu Ribeiro, AI Engineer especializado em integração de LLMs, RAG, aplicações Full Stack, APIs, automação e sistemas inteligentes.",
+  title: "Kadu Ribeiro | Desenvolvedor Full Stack",
+  description: "Portfólio de Kadu Ribeiro: desenvolvimento web com React, Next.js, TypeScript e Node.js, APIs, integração de sistemas e automação.",
 };
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -20,11 +20,9 @@ export const metadata: Metadata = {
   keywords: [
     "Kadu Ribeiro",
     "Kadu Dev",
-    "AI Engineer",
-    "AI Engineering",
-    "AI Integration",
-    "LLM Integration",
-    "RAG Development",
+    "Desenvolvedor Web",
+    "Desenvolvimento Full Stack",
+    "Integração de sistemas",
     "Full Stack Developer",
     "Desenvolvedor Full Stack",
     "Inteligência Artificial aplicada",
@@ -55,9 +53,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Kadu Ribeiro | AI Engineer & Full Stack Developer",
+    title: "Kadu Ribeiro | Full Stack Developer",
     description:
-      "AI Engineering, integração de LLMs, RAG, aplicações Full Stack e automação para resolver problemas reais de negócio.",
+      "Desenvolvimento web, APIs e integrações para resolver problemas reais de negócio.",
     type: "website",
     locale: "pt_BR",
     url: "/",
@@ -67,19 +65,19 @@ export const metadata: Metadata = {
         url: "/og/portfolio-preview.png",
         width: 1200,
         height: 630,
-        alt: "Kadu Dev — AI Engineering, integração de LLMs e desenvolvimento Full Stack",
+        alt: "Kadu Dev — Desenvolvimento web, APIs e integrações",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kadu Ribeiro | AI Engineer & Full Stack Developer",
+    title: "Kadu Ribeiro | Full Stack Developer",
     description:
-      "AI Engineering, integração de LLMs, RAG, aplicações Full Stack e automação para resolver problemas reais de negócio.",
+      "Desenvolvimento web, APIs e integrações para resolver problemas reais de negócio.",
     images: [
       {
         url: "/og/portfolio-preview.png",
-        alt: "Kadu Dev — AI Engineering, LLMs e desenvolvimento Full Stack",
+        alt: "Kadu Dev — Full Stack, APIs e integrações",
       },
     ],
   },
