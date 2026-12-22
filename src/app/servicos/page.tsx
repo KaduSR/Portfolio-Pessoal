@@ -4,14 +4,14 @@ import { SiteHeader } from "@/components/site-header";
 import { ServicesSection } from "@/components/services-section";
 
 export const metadata: Metadata = {
-  title: "Serviços de IA e automação | Kadu Dev",
+  title: "Desenvolvimento web e integrações | Kadu Dev",
   description:
-    "Agentes de WhatsApp, automação de follow-up, integração de IA e páginas de captação para negócios que querem reduzir trabalho repetitivo.",
+    "Sites, aplicações web, dashboards, APIs e integrações para simplificar processos e organizar a operação.",
   alternates: { canonical: "/servicos" },
   openGraph: {
-    title: "Serviços de IA e automação | Kadu Dev",
+    title: "Desenvolvimento web e integrações | Kadu Dev",
     description:
-      "Agentes de WhatsApp, automação de follow-up, integração de IA e páginas de captação para negócios.",
+      "Desenvolvimento de sites, sistemas internos, APIs, automações e integrações.",
     url: "/servicos",
     type: "website",
   },
