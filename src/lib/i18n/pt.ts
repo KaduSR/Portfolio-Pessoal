@@ -2,10 +2,10 @@ import type { Project } from "@/lib/content";
 
 export const siteContent = {
   name: "Kadu Ribeiro",
-  role: "Desenvolvedor Full Stack • Web, APIs e integrações",
-  headline: "Desenvolvimento web e integrações para resolver problemas de negócio.",
+  role: "Desenvolvedor Full Stack • APIs, automação e IA aplicada",
+  headline: "Transformo desafios da operação em software, integrações e automações.",
   description:
-    "Desenvolvo aplicações web, painéis administrativos e integrações entre sistemas. Trabalho com React, Next.js, TypeScript, Node.js e APIs REST. Minha experiência em telecomunicações e operações ajuda a transformar processos reais em requisitos claros e soluções que funcionam no dia a dia. Também aplico IA generativa quando existe um caso de uso concreto, como no Fiber.AI.",
+    "Desenvolvo aplicações web, APIs e integrações com React, Next.js, TypeScript e Node.js. Minha experiência em telecomunicações e gestão me ajuda a entender o processo antes de definir a solução. Também integro IA generativa quando ela resolve uma tarefa concreta e pode ser mantida com segurança.",
   location: "Brasil",
   email: "kaduribeiro@kadudev.com",
 };
@@ -93,6 +93,11 @@ export const journey = [
       "Instalação, manutenção e suporte técnico em redes de fibra óptica e atendimento a clientes.",
   },
   {
+    title: "Pós-graduação — Gestão, Inovação e Transformação Digital — UNINTER",
+    period: "Em andamento",
+    description: "Formação voltada à gestão da inovação e à aplicação de transformação digital em processos e organizações.",
+  },
+  {
     title: "Engenharia de Software — Anhanguera",
     period: "Fev/2024 — Jun/2027 (cursando)",
     description: "Bacharelado em andamento, com foco em desenvolvimento e engenharia de software.",
@@ -109,9 +114,9 @@ export const projects: Project[] = [
     title: "Fiber NET Telecom",
     category: "Full Stack · Telecom",
     year: "2025–2026",
-    summary: "Plataforma digital para um provedor de internet",
+    summary: "Presença digital e recursos para a operação de um provedor regional",
     description:
-      "Evolução da presença digital da Fiber NET, com apresentação de planos e serviços, canais de atendimento e funcionalidades de autoatendimento. O projeto também reúne integrações e recursos de IA aplicados ao contexto da operação.",
+      "Trabalhei na evolução da presença digital da Fiber NET, organizando a apresentação de planos e serviços e os canais de atendimento. O projeto também envolve integrações e automações aplicadas à rotina do provedor.",
     image: "/images/fibernet.png",
     imageAlt: "Captura de tela da plataforma digital Fiber NET Telecom",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Google Gemini API"],
@@ -124,9 +129,9 @@ export const projects: Project[] = [
     title: "Nexus Flow Tech",
     category: "Site institucional · B2B",
     year: "2026",
-    summary: "Site institucional para soluções de automação e integração",
+    summary: "Site institucional para apresentar soluções técnicas B2B",
     description:
-      "Site institucional que organiza a apresentação da empresa, suas soluções, mercados atendidos e metodologia de trabalho. A estrutura foi pensada para explicar serviços técnicos com clareza e facilitar o primeiro contato comercial.",
+      "Estruturei a comunicação do site para tornar os serviços de tecnologia e automação mais fáceis de entender, com navegação objetiva, conteúdo organizado e caminhos claros para contato.",
     image: "/images/nexus-flow-tech.png",
     imageAlt: "Captura de tela do site institucional Nexus Flow Tech",
     tech: ["Desenvolvimento web", "UX/UI", "Conteúdo B2B", "Responsividade"],
@@ -140,7 +145,7 @@ export const projects: Project[] = [
     year: "2025",
     summary: "Catálogo de filmes e séries com dados da API TMDB",
     description:
-      "Interface inspirada em plataformas de streaming para explorar títulos populares, pesquisar filmes e séries e consultar informações de conteúdo. Projeto desenvolvido para praticar consumo de API e construção de interfaces responsivas.",
+      "Aplicação de estudo para consultar filmes e séries pela API TMDB, com busca e interface responsiva. O foco foi praticar consumo de API e organização de componentes no frontend.",
     image: "/images/myflix.webp",
     imageAlt: "Captura de tela do catálogo de filmes e séries MyFlix",
     tech: ["React", "TypeScript", "Vite", "TMDB API", "CSS"],
@@ -353,9 +358,9 @@ export const ui = {
   aboutSection: {
     eyebrow: "Sobre mim",
     title: "Desenvolvimento de software com visão de operação.",
-    description: "Uno desenvolvimento web, integração de sistemas e experiência prática em telecomunicações. Gosto de entender o processo antes de escolher a tecnologia — para entregar algo que resolva uma necessidade concreta e seja simples de manter.",
+    description: "Minha trajetória combina desenvolvimento de software, gestão e telecomunicações. Essa experiência me ajuda a conversar com quem usa os sistemas, entender as limitações da operação e transformar necessidades em entregas técnicas.",
     education: "Formação",
-    educationItems: ["Engenharia de Software • Anhanguera (2024–2027)", "Administração • Estácio (Concluído em 2024)"],
+    educationItems: ["Pós-graduação em Gestão, Inovação e Transformação Digital • UNINTER (em andamento)", "Engenharia de Software • Anhanguera (2024–2027)", "Administração • Estácio (concluído em 2024)"],
     experience: "Experiência",
     experienceItems: [
       "Desenvolvedor de Software • Pion G Plus • Ago/2026 — Atualmente",

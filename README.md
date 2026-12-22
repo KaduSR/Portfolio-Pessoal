@@ -1,41 +1,84 @@
-# Portfolio Pessoal · Personal Portfolio
+# Kadu Dev — Portfólio pessoal
+
+Portfólio de Carlos Eduardo Ribeiro (Kadu), com foco em desenvolvimento Full Stack, integração de sistemas, automação e IA aplicada.
+
+- **Site:** [kadudev.com](https://kadudev.com)
+- **LinkedIn:** [linkedin.com/in/kaduesr](https://www.linkedin.com/in/kaduesr/)
+- **GitHub:** [github.com/KaduSR](https://github.com/KaduSR)
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router, exportação estática)
+- **UI:** React 19, TypeScript 5.9 e Tailwind CSS 4
+- **Componentes e animações:** lucide-react e Framer Motion
+- **Publicação:** GitHub Pages, automatizada por GitHub Actions
+- **Saída de produção:** diretório `out/`
+
+## Executar localmente
+
+Requer Node.js 20 ou superior.
+
+```bash
+npm ci
+npm run dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000).
+
+## Verificações
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+O workflow `.github/workflows/validate-portfolio.yml` executa lint, testes e build em pushes e pull requests. O workflow `.github/workflows/deploy-pages.yml` gera a versão estática e publica no GitHub Pages após alterações em `main`.
+
+## Estrutura
+
+- `src/app/`: rotas, metadados, sitemap e páginas legais.
+- `src/components/`: componentes de interface e seções do portfólio.
+- `src/lib/i18n/`: conteúdo em português e inglês.
+- `src/lib/templates.ts`: catálogo de templates demonstrativos.
+- `public/`: imagens, logos e recursos estáticos.
+- `tests/`: testes de conteúdo, internacionalização e metadados.
 
 ---
 
-## 🇧🇷 Português
+## English
 
-**Kadu Ribeiro** — Engenheiro de Software & UX/UI Designer
+Personal portfolio for Carlos Eduardo Ribeiro (Kadu), focused on Full Stack development, system integration, automation and applied AI.
 
-Portfólio pessoal desenvolvido com [Next.js](https://nextjs.org/) e [TypeScript](https://www.typescriptlang.org/), apresentando experiência profissional, habilidades técnicas e projetos em desenvolvimento Full Stack.
+- **Website:** [kadudev.com](https://kadudev.com)
+- **LinkedIn:** [linkedin.com/in/kaduesr](https://www.linkedin.com/in/kaduesr/)
+- **GitHub:** [github.com/KaduSR](https://github.com/KaduSR)
 
-### 🌐 Visite o site
-👉 [kadudev.com](https://kadudev.com)
+### Stack
 
-### 🛠 Tecnologias
-- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind CSS
-- **Deploy:** Vercel
+- **Framework:** Next.js 16 (App Router, static export)
+- **UI:** React 19, TypeScript 5.9 and Tailwind CSS 4
+- **Components and motion:** lucide-react and Framer Motion
+- **Deployment:** GitHub Pages through GitHub Actions
+- **Production output:** `out/`
 
----
+### Local development
 
-## 🇺🇸 English
+Requires Node.js 20 or newer.
 
-**Kadu Ribeiro** — Software Engineer & UX/UI Designer
+```bash
+npm ci
+npm run dev
+```
 
-Personal portfolio built with [Next.js](https://nextjs.org/) and [TypeScript](https://www.typescriptlang.org/), showcasing professional experience, technical skills, and Full Stack projects in development.
+Open [http://localhost:3000](http://localhost:3000).
 
-### 🌐 Visit the site
-👉 [kadudev.com](https://kadudev.com)
+### Checks
 
-### 🛠 Technologies
-- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind CSS
-- **Deploy:** Vercel
+```bash
+npm run lint
+npm test
+npm run build
+```
 
----
-
-<div align="center">
-
-[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-FBBF24?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
-
-</div>
+The validation workflow runs lint, tests and the production build on pushes and pull requests. The deployment workflow publishes the static export to GitHub Pages when changes reach `main`.

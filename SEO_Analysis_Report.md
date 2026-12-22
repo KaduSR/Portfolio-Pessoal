@@ -1,50 +1,52 @@
-# Relatório de Análise SEO: Portfolio-Pessoal (kadudev.com)
+# Auditoria técnica e SEO — Kadu Dev
 
-## 1. Resumo Executivo
-O portfólio `kadudev.com` possui uma base técnica sólida (Next.js, Tailwind e SEO estruturado com Schema.org). A implementação agora reforça o posicionamento como **AI Engineer & Full Stack Developer**, cobre todas as rotas estáticas reais no sitemap e mantém a alternância PT/EN sem declarar URLs de idioma que não existem. Performance deve continuar sendo medida em produção com Lighthouse/CrUX, não inferida apenas por inspeção estática.
+**Data:** 22 de dezembro de 2026  
+**Projeto:** [kadudev.com](https://kadudev.com)  
+**Repositório:** [KaduSR/Portfolio-Pessoal](https://github.com/KaduSR/Portfolio-Pessoal)
 
-## 2. Análise Técnica (SEO On-Page)
+## Posicionamento
 
-### 2.1 Metadados
-- **Status:** Bom uso de `Metadata` API do Next.js.
-- **Implementado:** Título, descrição, keywords, autoria, robots e snippets sociais foram refinados para "AI Engineer", "AI Engineering", "LLM Integration", "RAG Development" e "Full Stack Developer".
-- **Limite conhecido:** A metadata do App Router é server-side, enquanto o idioma é escolhido no cliente via `localStorage`; portanto, o metadata canônico permanece PT-BR. O JSON-LD da home acompanha o idioma renderizado no cliente, sem prometer uma URL indexável em inglês.
+O portfólio apresenta Kadu Ribeiro como desenvolvedor Full Stack, com ênfase em APIs, automação, integração de sistemas e IA aplicada. A experiência em telecomunicações e gestão é um diferencial de domínio: ajuda a contextualizar os problemas operacionais que motivam as soluções desenvolvidas.
 
-### 2.2 Estrutura de Headings (Semântica)
-- **Status:** O Hero utiliza `h1` corretamente.
-- **Oportunidade:** É necessário auditar os componentes (`AboutSection`, `ProjectsSection`, etc.) para garantir que eles utilizem `h2` para títulos de seção e `h3` para itens (como projetos específicos ou certificações), mantendo a hierarquia semântica.
+O conteúdo deve priorizar projetos demonstráveis, contribuição individual e tecnologias realmente utilizadas. Métricas, clientes, resultados financeiros ou funcionalidades não devem ser publicados sem evidência.
 
-### 2.3 Structured Data (Schema.org)
-- **Implementado:** O `page.tsx` publica um grafo com `ProfilePage`, `Person` e `WebSite`, incluindo relações por `@id`, idioma, imagem, localização, perfis externos e áreas de conhecimento alinhadas ao posicionamento profissional.
+## Arquitetura verificada
 
-## 3. Internacionalização (i18n) e SEO
-- **Status:** O site alterna o conteúdo PT/EN no cliente via `localStorage`, sem rotas indexáveis separadas.
-- **Decisão:** Não foram adicionados `hreflang` nem canonicals `/en/` ou `/pt/`, pois essas URLs não são geradas pelo App Router. Declarar essas referências agora criaria sinais inválidos para buscadores.
-- **Próxima evolução:** Se o objetivo for ranquear páginas em inglês separadamente, criar rotas reais (por exemplo, `/en`) com metadata server-side, conteúdo estável e sitemap próprio antes de adicionar `hreflang`.
+- Next.js 16 com App Router e exportação estática.
+- React 19, TypeScript 5.9 e Tailwind CSS 4.
+- Conteúdo localizado em português e inglês por meio de `src/lib/i18n/`.
+- Saída estática em `out/`.
+- Publicação pelo GitHub Pages via `.github/workflows/deploy-pages.yml`.
+- Validação por lint, testes e build em `.github/workflows/validate-portfolio.yml`.
 
-## 4. Implementação concluída
+## SEO on-page
 
-| Prioridade | Ação | Resultado |
-| :--- | :--- | :--- |
-| **Alta** | **Metadados SEO** | `layout.tsx` refinado com título, descrição, keywords, autoria, robots e Open Graph/Twitter alinhados a AI Engineering, LLMs, RAG e Full Stack. |
-| **Alta** | **Dados estruturados** | `page.tsx` agora publica `ProfilePage`, `Person` e `WebSite` com relações semânticas e idioma atual do conteúdo. |
-| **Alta** | **Cobertura do sitemap** | `sitemap.ts` inclui home, templates, páginas legais e os 22 slugs reais de templates gerados por `generateStaticParams`. |
-| **Média** | **Hierarquia de headings** | Seções continuam em `h2`; subseções de Sobre usam `h3`; itens da trajetória usam `h4`; projetos e certificações usam `h3`. |
-| **Média** | **Internacionalização segura** | Nenhum `hreflang` inválido foi criado; a arquitetura atual não possui URLs indexáveis distintas por idioma. |
+- Metadados globais em `src/app/layout.tsx`, com título, descrição, canonical, Open Graph, Twitter Card e diretivas de indexação.
+- Dados estruturados `ProfilePage`, `Person` e `WebSite` na página inicial.
+- Sitemap gerado a partir das rotas estáticas e do catálogo de templates.
+- `robots.txt` gerado por `src/app/robots.ts`.
+- Metadados próprios para serviços, catálogo de templates e páginas de demonstração.
 
-## 5. Validação
+## Conteúdo e credibilidade
 
-- `npm test`: **19 testes aprovados**.
-- `npm run lint`: **concluído sem erros**.
-- `npm run build`: **concluído sem erros**, com 29 páginas estáticas geradas.
-- Avisos observados: Node sinaliza que o `package.json` não declara `type: module`; isso não falhou os testes ou o build e fica fora do escopo SEO.
+- Os projetos são apresentados sem métricas de impacto não comprovadas.
+- Projetos sem demonstração pública ou repositório verificável não recebem links inventados.
+- A seção de formação mantém os itens presentes nos dados atuais do currículo.
+- O conteúdo em português e inglês deve preservar o mesmo histórico, tecnologias e nível de responsabilidade.
 
-## 6. Medição recomendada após publicação
+## Internacionalização: limitação conhecida
 
-1. Rodar Lighthouse em mobile e desktop para medir Core Web Vitals, acessibilidade e SEO.
-2. Validar `sitemap.xml`, `robots.txt` e JSON-LD no domínio publicado.
-3. Acompanhar Search Console para cobertura, indexação das páginas `/templates/*` e consultas relacionadas a AI Engineer, LLM Integration e Full Stack.
-4. Se a busca internacional for prioridade, planejar rotas reais `/en` antes de implementar `hreflang`.
+A alternância de idioma atualiza o conteúdo no cliente e armazena a preferência em `localStorage`. Não há rotas independentes como `/en` ou `/en/services`; portanto, os mecanismos de busca não recebem páginas inglesas distintas com metadata e canonical próprios. Para SEO internacional, a próxima evolução deve criar rotas indexáveis em inglês antes de adicionar `hreflang`.
 
----
-*Este relatório foi gerado automaticamente como parte da análise de SEO do projeto.*
+## Validação de build
+
+Em 22/12/2026, o commit `4a8fd5548158c467d290866523f29ad579af09ae` concluiu com sucesso os workflows de validação e publicação do GitHub Pages. Essa verificação confirma lint, testes, build estático e execução do deploy naquele commit; não substitui medições de experiência em navegadores reais.
+
+## Itens ainda não medidos
+
+1. Lighthouse em mobile e desktop, incluindo Core Web Vitals.
+2. Auditoria automatizada de acessibilidade e navegação completa por teclado.
+3. Verificação funcional de cada link externo e formulário no navegador.
+4. Verificação pós-cache do domínio personalizado após a publicação.
+
+Não atribuir notas de performance ou acessibilidade sem executar essas medições.
