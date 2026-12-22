@@ -1,17 +1,9 @@
-# Projetos — Kadu Dev
+# Portfólio — Kadu Dev
 
-20 projetos reais com metricas de impacto.
+Este diretório reúne materiais de apoio, estudos e referências de projetos.
 
-## Categorias
-| Tipo | Projetos | Tecnologias |
-|------|----------|-------------|
-| Front-end | MyFlix, WeatherNow, RockPlayer, NewsFeed | React, Vite, TS |
-| Full Stack | E-Commerce Pro, TaskFlow, DashMetrics, DevBlog, PayLink, Schedule | Next.js, Stripe, Prisma |
-| Tempo Real | ChatRealTime, LinkHub | Socket.IO, Redis |
-| Design | Design System Aurora | Storybook, Style Dict |
-| IA | Assistente IA | OpenAI, Python |
-| Automacao | Web Scraper | Python, Selenium |
-| Mobile/Health | FitTracker, GalleryView | MongoDB, Cloudinary |
-| Marketing | Landing Kit | i18n, SEO |
+O portfólio público apresenta uma seleção de trabalhos e projetos demonstrativos. Cada item deve indicar seu contexto, participação, tecnologias e estado real de implementação.
+
+Não publique métricas de impacto, clientes, depoimentos ou funcionalidades sem evidência verificável.
 
 **Autor:** [Kadu Ribeiro](https://github.com/KaduSR)
