@@ -71,9 +71,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kadu Ribeiro | AI Engineer & Full Stack Developer",
+    title: "Kadu Ribeiro | Full Stack Developer",
     description:
-      "AI Engineering, integração de LLMs, RAG, aplicações Full Stack e automação para resolver problemas reais de negócio.",
+      "Desenvolvimento web, APIs e integrações para resolver problemas reais de negócio.",
     images: [
       {
         url: "/og/portfolio-preview.png",
