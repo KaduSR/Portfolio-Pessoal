@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: kadu_agenda
       POSTGRES_USER: kadu_agenda
-      POSTGRES_PASSWORD: \${DB_PASSWORD:?DB_PASSWORD is required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
     volumes:
       - kadu-agenda-postgres-data:/var/lib/postgresql/data
     networks: [agenda-data]
@@ -25,11 +25,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      DATABASE_URL: postgresql://kadu_agenda:\${DB_PASSWORD:?DB_PASSWORD is required}@db:5432/kadu_agenda
+      DATABASE_URL: postgresql://kadu_agenda:${DB_PASSWORD:?DB_PASSWORD is required}@db:5432/kadu_agenda
     networks: [traefik-proxy, agenda-data]
     labels:
       - "traefik.enable=true"
-      - 'traefik.http.routers.kadu-agenda.rule=Host(\`agenda.kadudev.com\`)'
+      - 'traefik.http.routers.kadu-agenda.rule=Host(`agenda.kadudev.com`)'
       - "traefik.http.routers.kadu-agenda.entrypoints=websecure"
       - "traefik.http.routers.kadu-agenda.tls=true"
       - "traefik.http.routers.kadu-agenda.tls.certresolver=letsencrypt"
