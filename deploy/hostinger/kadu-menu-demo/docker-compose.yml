@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: kadu_menu
       POSTGRES_USER: kadu_menu
-      POSTGRES_PASSWORD: \${DB_PASSWORD:?DB_PASSWORD is required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
     volumes:
       - kadu-menu-postgres-data:/var/lib/postgresql/data
     networks: [menu-data]
@@ -25,11 +25,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      DATABASE_URL: postgresql://kadu_menu:\${DB_PASSWORD:?DB_PASSWORD is required}@db:5432/kadu_menu
+      DATABASE_URL: postgresql://kadu_menu:${DB_PASSWORD:?DB_PASSWORD is required}@db:5432/kadu_menu
     networks: [traefik-proxy, menu-data]
     labels:
       - "traefik.enable=true"
-      - 'traefik.http.routers.kadu-menu.rule=Host(\`menu.kadudev.com\`)'
+      - 'traefik.http.routers.kadu-menu.rule=Host(`menu.kadudev.com`)'
       - "traefik.http.routers.kadu-menu.entrypoints=websecure"
       - "traefik.http.routers.kadu-menu.tls=true"
       - "traefik.http.routers.kadu-menu.tls.certresolver=letsencrypt"
